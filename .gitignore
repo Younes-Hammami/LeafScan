@@ -1,0 +1,11 @@
+# Data and trained weights (too large for git)
+data/
+*.pth
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.idea/workspace.xml
