@@ -4,108 +4,166 @@ This file describes a project folder you can't see. Treat it as the source of tr
 
 ## 1. What the project is
 
-LeafScan is a university computer-vision project (ENIS Sfax, Tunisia). It classifies a photo of a plant leaf as healthy or diseased, shows a Grad-CAM heatmap of the regions that drove the decision, and gives treatment advice. User-facing text is in French.
+LeafScan is a university computer-vision project (ENIS Sfax, Tunisia) being converted into a tool for **olive farmers**. It classifies a photo of an olive leaf, shows a Grad-CAM heatmap of the regions behind the decision, and gives treatment advice in French.
 
-**New goal:** turn it into a tool for **olive farmers**. The first step is replacing the current generic plant dataset with an olive-leaf dataset (section 3.2) and adapting the model, labels and advice to olive diseases.
+**Status:**
+- **Done:** the training side was rebuilt for olives (dataset, splits, models, training, CLI prediction, Grad-CAM sample grids).
+- **Not done:** the web app (`web/`) still uses the old generic plant model (Healthy/Powdery/Rust).
+- **No final model trained yet.** Only short test runs, whose outputs were deleted.
 
-Environment: Windows 11, Python 3.12, PyTorch, CPU-only inference. There is no `requirements.txt` yet. The code imports torch, torchvision, Pillow, numpy, scikit-learn, matplotlib, seaborn, flask, flask-cors, python-dotenv and opencv-python.
+Environment: Windows 11, Python 3.12 in `.venv/` at the project root (inside a OneDrive folder), CPU-only (torch 2.14.1+cpu, torchvision 0.29.1). Dependencies are pinned in `requirements.txt`.
 
 ## 2. Folder layout
 
 ```
 to_hedi/
-├── data/data/                      # CURRENT dataset (~1.3 GB, committed to git)
-│   ├── Train/Train/{Healthy,Powdery,Rust}/       458 / 430 / 434 images
-│   ├── Validation/{Healthy,Powdery,Rust}/        20 / 20 / 20
-│   └── Test/Test/{Healthy,Powdery,Rust}/         50 / 50 / 50
-├── models/best_cnn_model.pth      # trained weights (state_dict, ~34 MB)
-├── results/                       # confusion_matrix.png, training_curves.png
-├── notebooks/plant-disease-classification.ipynb   # old Kaggle ResNet34 notebook (reference only)
+├── config/classes.json        # SINGLE SOURCE of class ids, order, labels, colours, advice
+├── data/                      # git-ignored
+│   ├── olive/                 # CURRENT dataset
+│   │   ├── train/{Healthy,olive_peacock_spot,aculus_olearius}/
+│   │   ├── test/{Healthy,olive_peacock_spot,aculus_olearius}/
+│   │   └── splits.json        # generated: train/val/test lists + excluded duplicates
+│   └── data/{Train,Validation,Test}/   # OLD plant dataset (Healthy/Powdery/Rust), unused
+├── models/                    # git-ignored (*.pth)
+│   ├── best_cnn_model.pth     # OLD plant model, still used by web/server.py
+│   └── best_<model>.pth       # created by training (best_custom.pth, best_efficientnet_b0.pth)
+├── results/                   # training curves, confusion matrices, results_<model>.json, Grad-CAM grids
 ├── src/
-│   ├── train_cnn.py               # MAIN training script
-│   ├── predict.py                 # CLI inference (one image -> class + advice)
-│   ├── predictTerminal.py         # near-duplicate of predict.py
-│   ├── visualise.py               # shows sample images per class
-│   └── train_notebook.py          # .py export of the notebook (unused)
-└── web/
-    ├── server.py                  # Flask API (port 5001)
-    ├── gradcam.py                 # Grad-CAM + heatmap overlay -> base64 JPEG
-    ├── index.html / script.js / style.css   # "LeafScan" diagnosis web page
-    ├── config.js                  # const API_BASE = "http://localhost:5001";
-    ├── dashboard.html             # training-results dashboard (Chart.js), loads results.json
-    └── style_additions.css        # unused "model toggle" styles
+│   ├── paths.py               # pathlib paths from project root + load_classes()
+│   ├── model.py               # PlantCNN, build_model, get_gradcam_layer, freeze helpers, checkpoints
+│   ├── data.py                # LeafDataset, transforms, dedup + leak-free split building
+│   ├── train_cnn.py           # training CLI
+│   ├── predict.py             # CLI diagnosis of one or more images
+│   ├── gradcam.py             # Grad-CAM (register_full_backward_hook) + heatmap overlay
+│   ├── gradcam_samples.py     # Grad-CAM grids on test images, one PNG per class
+│   ├── visualise.py           # sample images per class -> results/samples_<split>.png
+│   └── train_notebook.py      # old Kaggle ResNet34 export, reference only (not runnable as .py)
+├── notebooks/plant-disease-classification.ipynb   # old Kaggle notebook, reference only
+├── web/                       # NOT YET UPDATED (see section 8)
+├── .gitignore                 # data/, *.pth, __pycache__/, *.pyc, .venv/
+└── requirements.txt
 ```
+All scripts are run from the project root as `.venv\Scripts\python src\<script>.py`. Paths are resolved from the project root, so they work from any directory.
 
-## 3. Datasets
+## 3. Dataset: Kaggle "Olive Leaf Image Dataset"
+- Source: `kaggle.com/datasets/habibulbasher01644/olive-leaf-image-dataset`. 3,400 images collected in Denizli, Turkey.
+- Every image is **800×600 RGB JPEG** showing one leaf on a plain white or grey background. Extensions are mixed `.jpg` and `.JPG`, so the loader ignores case.
+- The original split has train and test only, **no validation**:
 
-### 3.1 Current dataset (being replaced)
-Kaggle "Plant Disease Recognition Dataset", 3 classes: **Healthy, Powdery (powdery mildew), Rust**. 1,322 training, 60 validation and 150 test images. The images are large, high-resolution JPGs.
+| Folder (= class id) | Train | Test |
+|---|---|---|
+| `Healthy` | 830 | 220 |
+| `olive_peacock_spot` | 1,200 | 260 |
+| `aculus_olearius` | 690 | 200 |
 
-### 3.2 New dataset: Kaggle "Olive Leaf Image Dataset"
-- Source: `kaggle.com/datasets/habibulbasher01644/olive-leaf-image-dataset` (zip, ~100 MB)
-- 3,400 olive-leaf images collected in Denizli, Turkey
-- 3 classes:
-  - **Healthy**: no disease symptoms
-  - **Olive Peacock Spot**: fungal disease (*Spilocaea oleagina*), dark round spots
-  - **Aculus Olearius**: olive gall mite damage, deformation and discoloration
-- Plan: unzip it into `to_hedi/data/olive/`. **I haven't checked the folder structure yet.** It probably has train/test folders and may have no validation split. If so, split part of the training set off for validation.
+### Duplicates and leakage (measured with MD5 + perceptual hashes)
+- A pair counts as duplicates if the MD5 is identical, or **phash ≤ 2 AND dhash ≤ 4** (64-bit hashes).
+- The thresholds were checked by eye. Looser thresholds match *different* leaves because every photo has the same white background.
+- **106 of 680 test images also appear in train**: 100 of the 220 Healthy test images, 6 aculus, 0 peacock spot. Most are identical files with the same name in both splits.
+- **82 extra copies inside train**, e.g. files named `... - Kopya.jpg` ("Kopya" is Turkish for "copy").
+- No real label conflicts.
+- **Session bias:** filenames show photo sessions that don't match across splits. Train Healthy is mostly `B-*`, test Healthy mostly `IMG_20190729_*`. Train aculus files were renamed to numbers, while test aculus keeps camera names. Grad-CAM is used to check the model looks at the leaf.
 
-## 4. Model (`src/train_cnn.py`)
+### Splits used for training (`data/olive/splits.json`, built by `src/data.py`)
+- Train is deduplicated (one copy per group).
+- Test drops every image with a duplicate in train, plus 1 duplicate within test.
+- Validation is a **stratified 15% split of the deduplicated train set** (seed 42). Duplicates were merged first, so no leaf is in two splits.
+- `splits.json` is rebuilt automatically if the class ids, `val_frac` or `seed` change. `--rebuild-splits` forces it.
 
-A CNN built from scratch (not pre-trained), input 3×128×128:
+| Split | Total | Healthy | Peacock spot | Aculus |
+|---|---|---|---|---|
+| train | 2,242 | 652 | 1,013 | 577 |
+| val | 396 | 115 | 179 | 102 |
+| test | 573 | 119 | 260 | 194 |
+| excluded | 189 | 82 duplicates in train · 106 test leaks · 1 test duplicate | | |
 
+## 4. Classes: `config/classes.json`
+An ordered list, where **the index is the model's output index**:
+```json
+[{"id": "Healthy", "label_fr": "Feuille saine", "color": "#22c55e", "advice_fr": {...}},
+ {"id": "olive_peacock_spot", "label_fr": "Œil de paon (Spilocaea oleagina)", "color": "#f59e0b", "advice_fr": {...}},
+ {"id": "aculus_olearius", "label_fr": "Phytopte de l'olivier (Aculus olearius)", "color": "#a855f7", "advice_fr": {...}}]
 ```
-conv_block1: Conv2d(3→32,  k3,p1) → BatchNorm → ReLU → MaxPool2  # 128→64
-conv_block2: Conv2d(32→64, k3,p1) → BatchNorm → ReLU → MaxPool2  # 64→32
-conv_block3: Conv2d(64→128,k3,p1) → BatchNorm → ReLU → MaxPool2  # 32→16
-conv_block4: Conv2d(128→256,k3,p1)→ BatchNorm → ReLU → MaxPool2  # 16→8
-classifier : Flatten → Linear(16384→512) → ReLU → Dropout(0.5)
-             → Linear(512→128) → ReLU → Dropout(0.3) → Linear(128→3)   # logits
+- `id` = the dataset folder name.
+- `advice_fr` has the keys `status`, `treatment`, `action`, `prevention`. Main points: copper fungicide for peacock spot, wettable sulfur for the mite.
+- **The advice was written without expert review and needs an agronomist's check.**
+- Every `src/` script loads the classes from this file.
+
+## 5. Models (`src/model.py`)
+- `build_model(name, num_classes, img_size=None, pretrained=True)`:
+  - **`custom`** (`PlantCNN`): the original CNN built from scratch. 4 × [Conv3×3 → BN → ReLU → MaxPool2] (32/64/128/256 filters), then Flatten → FC 512 → Dropout 0.5 → FC 128 → Dropout 0.3 → FC K. Default input 128 px (any multiple of 16 works). 8.84M parameters at 128 px.
+  - **`efficientnet_b0`**: torchvision with ImageNet weights, `classifier[1]` replaced by Linear(1280 → K). Input 224 px. 4.01M parameters.
+- `get_gradcam_layer(model, name)` returns `model.conv_block4[0]` (custom) or `model.features[-1]` (EfficientNet).
+- `set_backbone_trainable(model, name, bool)` / `backbone_frozen()` freeze or unfreeze `model.features` (EfficientNet only).
+- **Checkpoint format** (`save_checkpoint` / `load_checkpoint`): a dict `{"model_name", "img_size", "class_ids", "state_dict"}`.
+  - `load_checkpoint(path)` returns `(model in eval mode, meta)`.
+  - It also accepts the old raw-`state_dict` file (`best_cnn_model.pth`), in which case `class_ids` is `None`.
+  - `predict.py` and `gradcam_samples.py` refuse a checkpoint whose `class_ids` differ from `classes.json`.
+- Preprocessing: square `Resize(img_size)` (the 4:3 image is stretched), then ImageNet normalisation.
+- Train augmentation: horizontal and vertical flips, rotation ±20°, ColorJitter(0.3, 0.3, 0.3).
+
+## 6. Training (`src/train_cnn.py`)
 ```
-About 8.84M trainable parameters (about 95% of them in the first Linear layer).
-
-**Training setup**
-- `CATEGORIES = ["Healthy", "Powdery", "Rust"]`. The list order defines the label index and is hard-coded in every file.
-- Custom `PlantDataset` reads `root/<class>/*.jpg|jpeg|png`.
-- Train augmentation: Resize(128) → horizontal and vertical flips → RandomRotation(20°) → ColorJitter(0.3, 0.3, 0.3) → ToTensor → ImageNet Normalize.
-- Val/test: Resize → ToTensor → Normalize.
-- CrossEntropyLoss, Adam (lr 1e-3, weight_decay 1e-4), ReduceLROnPlateau(patience 3, factor 0.5), batch 32, 15 epochs.
-- Saves the best validation-accuracy checkpoint to `models/best_cnn_model.pth`, then evaluates on the test set, prints a classification report and saves the training curves and confusion matrix as PNGs.
-
-**Results on the current dataset (test set of 150)**: **96% accuracy**.
-Confusion matrix (rows are true, columns are predicted, order H/P/R):
+.venv\Scripts\python src\train_cnn.py --model custom
+.venv\Scripts\python src\train_cnn.py --model efficientnet_b0 --epochs 15
 ```
-Healthy  [50,  0,  0]
-Powdery  [ 4, 46,  0]
-Rust     [ 2,  0, 48]
-```
-Every error is a diseased leaf predicted as Healthy. Validation accuracy reached 100% and sat above training accuracy because the validation set is only 60 images and dropout/augmentation are active during training.
+**Flags:**
 
-## 5. Inference and web app
+| Flag | Default |
+|---|---|
+| `--model {custom,efficientnet_b0}` | `custom` |
+| `--img-size` | 128 custom / 224 EfficientNet |
+| `--epochs` | 30 (maximum) |
+| `--patience` | 5 |
+| `--batch-size` | 32 |
+| `--lr` | 1e-3 custom / 1e-4 EfficientNet |
+| `--freeze-epochs` | 3 |
+| `--head-lr` | 1e-3 |
+| `--val-frac` | 0.15 |
+| `--seed` | 42 |
+| `--rebuild-splits`, `--no-pretrained` | off |
 
-- **`web/server.py` (Flask + CORS)**: redefines `PlantCNN` (a copy of the training class) and loads `../models/best_cnn_model.pth` on CPU.
-  - `GET /` returns `{status, model, classes}`.
-  - `POST /predict` takes multipart field `image` and returns
-    `{predicted, category, confidence, probabilities{class: %}, gradcam_heatmap (base64 JPEG), original_image (base64 JPEG)}`.
-  - Grad-CAM target layer: `model.conv_block4[0]` (the last Conv2d).
-- **`web/gradcam.py`**: standard Grad-CAM using forward and backward hooks (uses the deprecated `register_backward_hook`). The heatmap is overlaid on the original image with an OpenCV JET colormap at alpha 0.45.
-- **`web/index.html` + `script.js`**: upload an image or take one with the camera, then call `/predict`. The page shows a confidence ring, a bar per class, the original image next to the Grad-CAM image, and treatment cards.
-  - Class labels, colours and French treatment advice are hard-coded in `script.js`, in the `CATS`, `COLORS` and `INFO` objects.
-- **`src/predict.py`**: CLI version with an `ADVICE` dict of French treatment text.
-- **`web/dashboard.html`**: renders KPIs, loss/accuracy charts, a confusion matrix and per-class F1 from an uploaded `results.json`, with keys such as `test.accuracy`, `test.best_val_accuracy`, `test.loss`, `config.epochs`, `config.total_params` and `history.train_loss/val_loss/train_acc/val_acc`.
+**Behaviour:**
+- **Class-weighted CrossEntropyLoss**, with weights N/(K·n_c) from the train split (currently Healthy 1.146, peacock spot 0.738, aculus 1.295).
+- Adam with weight decay 1e-4, plus ReduceLROnPlateau (patience = `patience // 2`, factor 0.5).
+- **EfficientNet trains in two phases:**
+  - Phase 1 (`--freeze-epochs`, default 3): the backbone is frozen and its BatchNorm kept in eval mode; only the classifier trains, at `--head-lr` 1e-3.
+  - Phase 2: everything is unfrozen and trained at `--lr` 1e-4 with a new optimizer and scheduler.
+  - `--freeze-epochs 0` turns phase 1 off. It's ignored for `custom` and with `--no-pretrained`.
+- **Early stopping on validation loss**, active only in phase 2. The checkpoint saved is the epoch with the lowest validation loss across both phases.
 
-## 6. Known issues
-1. `train_cnn.py` never writes the `results.json` the dashboard needs, so the dashboard can't be used.
-2. The `PlantCNN` class is copied into 4 files (train, predict, predictTerminal, server). It should live in one shared module.
-3. `predict.py` and `predictTerminal.py` load `"best_cnn_model.pth"` relative to the current directory, so they fail unless run from `models/`.
-4. `visualise.py` uses the wrong path (`./data/Train/Train`).
-5. Class names, colours and advice are hard-coded in several places (train, server, predict, script.js).
-6. The notebook (ResNet34, from Kaggle 2021) has bugs: a `require_grad` typo means nothing gets frozen, it applies Softmax before CrossEntropyLoss, and it augments val/test. It's reference material only.
-7. `index.html` contains an unused `{{ api_url }}` template placeholder, and `web/__pycache__/` is committed.
-8. The 1.3 GB dataset is committed to git. It should be ignored with `.gitignore`.
+**Outputs:**
+- `models/best_<model>.pth`
+- `results/training_curves_<model>.png` (a dashed line marks the unfreeze) and `results/confusion_matrix_<model>.png`
+- `results/results_<model>.json`, which matches `web/dashboard.html`:
+  - `categories`
+  - `test` {`accuracy` (%), `loss`, `best_val_accuracy` (%), `best_val_loss`, `best_epoch`}
+  - `config` {`epochs` (epochs actually run), `batch_size`, `learning_rate`, `image_size` [h, w], `device`, `num_train`, `num_val`, `num_test`, `total_params`, `freeze_epochs`, `head_learning_rate`, …}
+  - `history` {`train_loss`, `val_loss`, `train_acc` (%), `val_acc` (%), `lr`, `phase`}
+  - `confusion_matrix`
+  - `per_class` {id: {`precision`, `recall`, `f1` (%), `support`}}
 
-## 7. What changes for the olive version
-- Point the data paths to `data/olive/...` and set the classes to Healthy / Peacock Spot / Aculus Olearius. Create a validation split if the dataset lacks one.
-- Retrain, then update the class lists, colours and **olive-specific treatment advice** (in French, for farmers) in `server.py`, `predict.py` and `script.js`.
-- Consider moving class metadata (name, label, colour, advice) into one shared config file used by the backend and the frontend.
-- Optionally compare against transfer learning (e.g. ResNet/EfficientNet), since 3,400 images is a small dataset.
+**Timing on this CPU:** custom ≈ 70 s/epoch; EfficientNet ≈ 4 min/epoch fully unfrozen, less while frozen.
+
+**Test runs before the two-phase schedule existed:** after 1 epoch, EfficientNet (fully fine-tuned at 3e-4) reached 90.4% test accuracy, with every class above 0.85 F1. The custom CNN reached 56% after 1 epoch, which tells you little.
+
+## 7. Inference and explainability (`src/`)
+- `predict.py <image> [...] [--checkpoint path]`: prints the class, confidence, probabilities and French advice. It uses `best_efficientnet_b0.pth` by default, otherwise `best_custom.pth`.
+- `gradcam.py`:
+  - `generate_gradcam(model, tensor, target_layer, target_class=None)` returns `(cam in [0,1], probs, class)`. It uses `register_forward_hook` + `register_full_backward_hook`.
+  - `overlay_heatmap(pil_image, cam, alpha=0.45)` returns a PIL image (JET colormap via matplotlib, no OpenCV).
+  - Tested to produce the same maps as `web/gradcam.py`.
+  - PyTorch quirk: a module that has had a full backward hook can't take an old-style `register_backward_hook` in the same process.
+- `gradcam_samples.py --model {custom,efficientnet_b0} [--checkpoint] [--n 10] [--seed 42]`: picks N test images per class from `splits.json` and writes `results/gradcam_<model>_<class>.png`. Each sample shows the original, the overlay, the true and predicted label and the confidence; wrong predictions get a red frame and "✗ ERREUR".
+
+## 8. Left for the web step (`web/` is untouched so far)
+1. `web/server.py` still defines its own copy of `PlantCNN`, loads `models/best_cnn_model.pth` (old plant model, 3 classes), and hard-codes `CATEGORIES = ["Healthy","Powdery","Rust"]` and 128 px. It should use `src/model.load_checkpoint` and `config/classes.json`.
+2. `web/gradcam.py` uses the deprecated `register_backward_hook` and OpenCV. Replace it with `src/gradcam.py`. The server would then need to base64-encode the PIL overlay itself.
+3. `web/script.js` hard-codes `CATS`, `COLORS` and `INFO` (labels and advice) for the old classes. It should fetch them from the API, e.g. a `GET /classes` endpoint serving `classes.json`, or include them in the `/predict` response.
+4. `web/dashboard.html` hard-codes `COLORS = {Healthy, Powdery, Rust}`, including in `buildConfusionMatrix`, so olive results load without colours for the disease classes. It should take colours from `classes.json` or from the results JSON.
+5. Text and branding still say "Diagnostic de maladies des plantes"; they should be adapted for olive farmers.
+6. Minor: `index.html` has an unused `{{ api_url }}` placeholder; `style_additions.css` is unused.
+
+## 9. Git
+- `data/`, `*.pth`, `__pycache__/` and `.venv/` are ignored and were removed from the index (commit `bdc7e3a`). The files still exist locally.
+- The image datasets are **still in the history** (`.git` ≈ 1.4 GB). No remote is configured yet.

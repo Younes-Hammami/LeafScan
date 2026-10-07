@@ -1,0 +1,35 @@
+[
+  {
+    "id": "Healthy",
+    "label_fr": "Feuille saine",
+    "color": "#22c55e",
+    "advice_fr": {
+      "status": "Aucune maladie détectée. L'olivier est en bonne santé.",
+      "treatment": "Aucun traitement nécessaire.",
+      "action": "Poursuivre l'irrigation et la fertilisation habituelles, sans excès d'azote.",
+      "prevention": "Tailler pour bien aérer la frondaison et inspecter les feuilles après les périodes humides (automne, printemps)."
+    }
+  },
+  {
+    "id": "olive_peacock_spot",
+    "label_fr": "Œil de paon (Spilocaea oleagina)",
+    "color": "#f59e0b",
+    "advice_fr": {
+      "status": "Œil de paon détecté : maladie fongique qui forme des taches circulaires sombres et provoque la chute des feuilles.",
+      "treatment": "Appliquer un fongicide à base de cuivre (bouillie bordelaise, oxychlorure de cuivre) avant les pluies d'automne puis en fin d'hiver. Respecter la dose indiquée sur l'étiquette.",
+      "action": "Ramasser et détruire les feuilles tombées. Tailler les rameaux très atteints.",
+      "prevention": "Aérer l'arbre par la taille, éviter l'irrigation par aspersion et limiter les apports d'azote."
+    }
+  },
+  {
+    "id": "aculus_olearius",
+    "label_fr": "Phytopte de l'olivier (Aculus olearius)",
+    "color": "#a855f7",
+    "advice_fr": {
+      "status": "Dégâts d'acarien (Aculus olearius) détectés : feuilles déformées, décolorées ou argentées.",
+      "treatment": "Traiter au soufre mouillable au printemps, au départ de la végétation. Utiliser un acaricide homologué seulement en cas de forte infestation.",
+      "action": "Contrôler les jeunes pousses à la loupe. Les jeunes arbres et les pépinières sont les plus sensibles.",
+      "prevention": "Préserver les acariens prédateurs en évitant les insecticides à large spectre. Surveiller chaque printemps."
+    }
+  }
+]

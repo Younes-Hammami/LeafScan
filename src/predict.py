@@ -1,120 +1,90 @@
 """
 predict.py — Prédiction en ligne de commande
-Usage : python predict.py chemin/vers/image.jpg
+Usage :
+  python src/predict.py chemin/vers/image.jpg [autre.jpg ...]
+  python src/predict.py image.jpg --checkpoint models/best_custom.pth
 """
 
-import torch
-import torch.nn as nn
-from torchvision import transforms
-from PIL import Image
+import argparse
 import sys
 
-# ─────────────────────────────────────────────
-# ARCHITECTURE (identique à train_cnn.py)
-# ─────────────────────────────────────────────
-class PlantCNN(nn.Module):
-    def __init__(self, num_classes=3):
-        super(PlantCNN, self).__init__()
-        self.conv_block1 = nn.Sequential(
-            nn.Conv2d(3, 32, kernel_size=3, padding=1),
-            nn.BatchNorm2d(32), nn.ReLU(), nn.MaxPool2d(2, 2))
-        self.conv_block2 = nn.Sequential(
-            nn.Conv2d(32, 64, kernel_size=3, padding=1),
-            nn.BatchNorm2d(64), nn.ReLU(), nn.MaxPool2d(2, 2))
-        self.conv_block3 = nn.Sequential(
-            nn.Conv2d(64, 128, kernel_size=3, padding=1),
-            nn.BatchNorm2d(128), nn.ReLU(), nn.MaxPool2d(2, 2))
-        self.conv_block4 = nn.Sequential(
-            nn.Conv2d(128, 256, kernel_size=3, padding=1),
-            nn.BatchNorm2d(256), nn.ReLU(), nn.MaxPool2d(2, 2))
-        self.classifier = nn.Sequential(
-            nn.Flatten(),
-            nn.Linear(256 * 8 * 8, 512), nn.ReLU(), nn.Dropout(0.5),
-            nn.Linear(512, 128), nn.ReLU(), nn.Dropout(0.3),
-            nn.Linear(128, num_classes))
+import torch
+from PIL import Image
 
-    def forward(self, x):
-        x = self.conv_block1(x)
-        x = self.conv_block2(x)
-        x = self.conv_block3(x)
-        x = self.conv_block4(x)
-        return self.classifier(x)
+from data import build_transforms
+from model import load_checkpoint
+from paths import MODELS_DIR, load_classes
 
-# ─────────────────────────────────────────────
-# LOAD MODEL
-# ─────────────────────────────────────────────
-DEVICE     = torch.device("cpu")
-CATEGORIES = ["Healthy", "Powdery", "Rust"]
+DEVICE = torch.device("cpu")
 
-model = PlantCNN(num_classes=3)
-model.load_state_dict(torch.load("best_cnn_model.pth", map_location=DEVICE))
-model.eval()
 
-# ─────────────────────────────────────────────
-# TRANSFORM
-# ─────────────────────────────────────────────
-transform = transforms.Compose([
-    transforms.Resize((128, 128)),
-    transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406],
-                         std=[0.229, 0.224, 0.225]),
-])
+def default_checkpoint():
+    for name in ("best_efficientnet_b0.pth", "best_custom.pth"):
+        if (MODELS_DIR / name).exists():
+            return MODELS_DIR / name
+    sys.exit(f"Aucun modèle trouvé dans {MODELS_DIR}. Lancez d'abord : python src/train_cnn.py")
 
-# ─────────────────────────────────────────────
-# TREATMENT ADVICE
-# ─────────────────────────────────────────────
-ADVICE = {
-    "Healthy": {
-        "status":    "✅ Feuille saine",
-        "treatment": "Aucun traitement nécessaire.",
-        "action":    "Continuer l'arrosage et la fertilisation normaux."
-    },
-    "Powdery": {
-        "status":    "⚠️  Oïdium détecté (Powdery Mildew)",
-        "treatment": "Traiter avec un fongicide soufré ou du bicarbonate de soude dilué.",
-        "action":    "Retirer les feuilles très infectées. Améliorer la ventilation."
-    },
-    "Rust": {
-        "status":    "🚨 Rouille fongique détectée (Rust)",
-        "treatment": "Appliquer un fongicide à base de triazole ou de mancozèbe.",
-        "action":    "Éliminer les feuilles atteintes. Éviter l'arrosage par le dessus."
-    }
-}
 
-# ─────────────────────────────────────────────
-# PREDICT FUNCTION
-# ─────────────────────────────────────────────
-def predict(image_path: str):
+def load(checkpoint):
+    classes = load_classes()
+    model, meta = load_checkpoint(checkpoint, DEVICE)
+    ids = [c["id"] for c in classes]
+    if meta["class_ids"] is None:
+        sys.exit(f"{checkpoint} est un ancien modèle sans liste de classes (Healthy/Powdery/Rust). "
+                 f"Entraînez un modèle olivier : python src/train_cnn.py")
+    if meta["class_ids"] != ids:
+        sys.exit(f"Le modèle {checkpoint} a été entraîné sur {meta['class_ids']}, "
+                 f"mais config/classes.json contient {ids}. Ré-entraînez le modèle.")
+    return model, meta, classes
+
+
+def predict(image_path, model, meta, classes):
+    transform = build_transforms(meta["img_size"], train=False)
     image  = Image.open(image_path).convert("RGB")
     tensor = transform(image).unsqueeze(0).to(DEVICE)
 
     with torch.no_grad():
-        outputs  = model(tensor)
-        probs    = torch.softmax(outputs, dim=1)[0]
-        pred_idx = probs.argmax().item()
-
-    category   = CATEGORIES[pred_idx]
+        probs = torch.softmax(model(tensor), dim=1)[0]
+    pred_idx   = int(probs.argmax().item())
+    cls        = classes[pred_idx]
     confidence = probs[pred_idx].item() * 100
+    advice     = cls["advice_fr"]
 
-    print("\n" + "="*52)
-    print(f"  Image     : {image_path}")
-    print(f"  Résultat  : {ADVICE[category]['status']}")
-    print(f"  Confiance : {confidence:.1f}%")
-    print("-"*52)
-    print(f"  Traitement : {ADVICE[category]['treatment']}")
-    print(f"  Action     : {ADVICE[category]['action']}")
-    print("-"*52)
+    print("\n" + "=" * 60)
+    print(f"  Image      : {image_path}")
+    print(f"  Résultat   : {cls['label_fr']}")
+    print(f"  Confiance  : {confidence:.1f}%")
+    print("-" * 60)
+    print(f"  État       : {advice['status']}")
+    print(f"  Traitement : {advice['treatment']}")
+    print(f"  Action     : {advice['action']}")
+    print(f"  Prévention : {advice['prevention']}")
+    print("-" * 60)
     print("  Probabilités :")
-    for i, cat in enumerate(CATEGORIES):
+    for i, c in enumerate(classes):
         bar = "█" * int(probs[i].item() * 30)
-        print(f"    {cat:<10} {probs[i].item()*100:5.1f}%  {bar}")
-    print("="*52 + "\n")
+        print(f"    {c['label_fr'][:28]:<28} {probs[i].item()*100:5.1f}%  {bar}")
+    print("=" * 60 + "\n")
 
-    return category, confidence
+    return cls["id"], confidence
 
-# ─────────────────────────────────────────────
-# MAIN
-# ─────────────────────────────────────────────
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(description="Diagnostic d'une feuille d'olivier")
+    p.add_argument("images", nargs="*", help="chemin(s) d'image")
+    p.add_argument("--checkpoint", default=None, help="défaut : models/best_efficientnet_b0.pth ou best_custom.pth")
+    args = p.parse_args()
+
+    checkpoint = args.checkpoint or default_checkpoint()
+    model, meta, classes = load(checkpoint)
+    print(f"Modèle : {checkpoint} ({meta['model_name']}, {meta['img_size']}px)")
+
+    images = args.images or [input("Chemin de l'image : ").strip().strip('"')]
+    for path in images:
+        predict(path, model, meta, classes)
+
+
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else input("Chemin de l'image : ").strip()
-    predict(path)
+    main()

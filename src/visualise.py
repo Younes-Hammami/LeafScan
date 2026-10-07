@@ -1,37 +1,57 @@
-import os
+"""
+visualise.py — Affiche N images aléatoires par classe.
+Usage : python src/visualise.py [--split train|test] [--n 5] [--show]
+"""
+
+import argparse
 import random
+
+import matplotlib
 import matplotlib.pyplot as plt
 from PIL import Image
 
-# Chemin vers le dataset (à adapter)
-train_path = "./data/Train/Train"
+from data import IMG_EXTS
+from paths import DATA_DIR, RESULTS_DIR, load_classes
 
-categories = ["Healthy", "Powdery", "Rust"]
-n_images = 5
 
-fig, axes = plt.subplots(len(categories), n_images, figsize=(15, 9))
-fig.suptitle("Plant Disease Dataset – 5 images par catégorie", 
-             fontsize=16, fontweight="bold", fontfamily="serif", y=1.02)
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--split", default="train")
+    p.add_argument("--n", type=int, default=5, help="images par classe")
+    p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--show", action="store_true", help="ouvrir aussi une fenêtre")
+    args = p.parse_args()
+    if not args.show:
+        matplotlib.use("Agg")
+    random.seed(args.seed)
 
-for row, category in enumerate(categories):
-    folder = os.path.join(train_path, category)
-    files = [f for f in os.listdir(folder) if f.endswith((".jpg", ".png"))]
-    selected = random.sample(files, min(n_images, len(files)))
+    classes = load_classes()
+    split_dir = DATA_DIR / args.split
+    fig, axes = plt.subplots(len(classes), args.n, figsize=(3 * args.n, 3 * len(classes)), squeeze=False)
+    fig.suptitle(f"Olive Leaf Dataset ({args.split}) – {args.n} images par catégorie",
+                 fontsize=16, fontweight="bold", fontfamily="serif")
 
-    for col, fname in enumerate(selected):
-        img_path = os.path.join(folder, fname)
-        img = Image.open(img_path).convert("RGB")
+    for row, cls in enumerate(classes):
+        folder = split_dir / cls["id"]
+        files = sorted(f for f in folder.iterdir() if f.suffix.lower() in IMG_EXTS)
+        selected = random.sample(files, min(args.n, len(files)))
+        for col in range(args.n):
+            ax = axes[row][col]
+            ax.set_xticks([])
+            ax.set_yticks([])
+            if col < len(selected):
+                ax.imshow(Image.open(selected[col]).convert("RGB"))
+            if col == 0:
+                ax.set_ylabel(cls["label_fr"], fontsize=11, fontweight="bold", fontfamily="serif")
 
-        ax = axes[row][col]
-        ax.imshow(img)
-        ax.axis("off")
+    plt.tight_layout()
+    RESULTS_DIR.mkdir(exist_ok=True)
+    out = RESULTS_DIR / f"samples_{args.split}.png"
+    plt.savefig(out, dpi=120, bbox_inches="tight")
+    print(f"Saved -> {out}")
+    if args.show:
+        plt.show()
 
-        if col == 0:
-            ax.set_ylabel(category, fontsize=13, fontweight="bold",
-                          fontfamily="serif", rotation=90, labelpad=10)
-            ax.yaxis.set_visible(True)
-            ax.tick_params(left=False, labelleft=True)
 
-plt.tight_layout()
-plt.savefig("plant_disease_samples.png", dpi=150, bbox_inches="tight")
-plt.show()
+if __name__ == "__main__":
+    main()
