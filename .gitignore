@@ -9,3 +9,6 @@ __pycache__/
 
 # IDE
 .idea/workspace.xml
+
+# Kaggle upload bundle (rebuild with kaggle/build_code_zip.py)
+kaggle/*.zip

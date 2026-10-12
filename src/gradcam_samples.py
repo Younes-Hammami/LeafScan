@@ -21,6 +21,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import torch
 from PIL import Image
 
 from data import build_transforms
@@ -41,7 +42,7 @@ def pick_samples(splits, label, n, seed):
     return random.Random(seed).sample(items, min(n, len(items)))
 
 
-def class_grid(samples, cls, classes, model, layer, transform, title, out):
+def class_grid(samples, cls, classes, model, layer, transform, title, out, device):
     rows = math.ceil(len(samples) / COLS)
     fig, axes = plt.subplots(rows * 2, COLS, figsize=(COLS * 3.4, rows * 6.2), squeeze=False,
                              layout="constrained")   # réserve la place des titres sur 3 lignes
@@ -51,7 +52,7 @@ def class_grid(samples, cls, classes, model, layer, transform, title, out):
     n_ok = 0
     for i, (path, true_idx) in enumerate(samples):
         image = Image.open(path).convert("RGB")
-        cam, probs, pred_idx = generate_gradcam(model, transform(image).unsqueeze(0), layer)
+        cam, probs, pred_idx = generate_gradcam(model, transform(image).unsqueeze(0).to(device), layer)
         correct = pred_idx == true_idx
         n_ok += correct
         color = OK_COLOR if correct else ERR_COLOR
@@ -102,7 +103,9 @@ def main():
 
     classes = load_classes()
     ids = [c["id"] for c in classes]
-    model, meta = load_checkpoint(checkpoint, "cpu")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using device: {device}")
+    model, meta = load_checkpoint(checkpoint, device)
     if meta["model_name"] != args.model:
         sys.exit(f"{checkpoint} contient un modèle '{meta['model_name']}', pas '{args.model}'.")
     if meta["class_ids"] != ids:
@@ -121,7 +124,7 @@ def main():
     for label, cls in enumerate(classes):
         samples = [(path, label) for path in pick_samples(splits, label, args.n, args.seed)]
         out = out_dir / f"gradcam_{args.model}_{cls['id']}.png"
-        n_ok = class_grid(samples, cls, classes, model, layer, transform, title, out)
+        n_ok = class_grid(samples, cls, classes, model, layer, transform, title, out, device)
         print(f"{cls['id']:<20} {n_ok}/{len(samples)} corrects -> {out}")
 
 

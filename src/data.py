@@ -14,7 +14,6 @@ import hashlib
 import json
 from pathlib import Path
 
-import imagehash
 import numpy as np
 from PIL import Image
 from sklearn.model_selection import train_test_split
@@ -95,6 +94,7 @@ def list_images(split_dir, class_ids):
 
 
 def _hashes(paths):
+    import imagehash    # seulement pour (re)construire les splits ; inutile si splits.json existe
     md5, ph, dh = [], [], []
     for i, p in enumerate(paths, 1):
         md5.append(hashlib.md5(p.read_bytes()).hexdigest())

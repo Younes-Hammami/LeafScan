@@ -59,7 +59,7 @@ def parse_args():
     p.add_argument("--head-lr", type=float, default=1e-3, help="classifier learning rate while frozen")
     p.add_argument("--val-frac", type=float, default=0.15)
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--num-workers", type=int, default=0)
+    p.add_argument("--num-workers", type=int, default=2, help="DataLoader worker processes (0 = main process)")
     p.add_argument("--data-dir", default=str(DATA_DIR))
     p.add_argument("--rebuild-splits", action="store_true", help="recompute data/olive/splits.json")
     p.add_argument("--no-pretrained", action="store_true", help="efficientnet_b0 without ImageNet weights")
@@ -174,7 +174,9 @@ def main():
     classes = load_classes()
     ids = [c["id"] for c in classes]
     K = len(ids)
-    print(f"Using device: {device} | model: {args.model} | img_size: {args.img_size}")
+    gpu_name = torch.cuda.get_device_name(0) if device.type == "cuda" else None
+    print(f"Using device: {device}{f' ({gpu_name})' if gpu_name else ''} | model: {args.model} | "
+          f"img_size: {args.img_size} | num_workers: {args.num_workers}")
 
     # ---------- données ----------
     splits, meta = load_splits(args.data_dir, ids, args.val_frac, args.seed, args.rebuild_splits)
@@ -212,7 +214,9 @@ def main():
     ckpt_path = MODELS_DIR / f"best_{args.model}.pth"
 
     # ---------- entraînement + early stopping sur la val loss ----------
-    history = {"train_loss": [], "val_loss": [], "train_acc": [], "val_acc": [], "lr": [], "phase": []}
+    history = {"train_loss": [], "val_loss": [], "train_acc": [], "val_acc": [], "lr": [], "phase": [],
+               "epoch_time_s": []}
+    train_start = time.time()
     best_val_loss, best_val_acc, best_epoch, bad_epochs = float("inf"), 0.0, 0, 0
 
     print("\n" + "=" * 72)
@@ -239,6 +243,7 @@ def main():
         history["val_acc"].append(round(val_acc * 100, 2))
         history["lr"].append(lr)
         history["phase"].append("frozen" if frozen else "full")
+        history["epoch_time_s"].append(round(time.time() - t0, 1))
 
         improved = val_loss < best_val_loss
         print(f"{epoch:^7} {train_loss:^11.4f} {train_acc*100:^9.2f}% {val_loss:^10.4f} {val_acc*100:^8.2f}% "
@@ -252,7 +257,9 @@ def main():
             if bad_epochs >= args.patience:
                 print(f"Early stopping : val loss sans amélioration depuis {args.patience} epochs.")
                 break
+    training_time = time.time() - train_start
     print("=" * 72)
+    print(f"Temps d'entraînement : {training_time/60:.1f} min")
     print(f"[BEST] epoch {best_epoch} | val loss {best_val_loss:.4f} | val acc {best_val_acc*100:.2f}%")
     print(f"Modèle sauvegardé -> {ckpt_path}")
 
@@ -291,6 +298,9 @@ def main():
             "head_learning_rate": args.head_lr if args.freeze_epochs else None,
             "image_size": [args.img_size, args.img_size],
             "device": device.type,
+            "gpu_name": gpu_name,
+            "num_workers": args.num_workers,
+            "training_time_s": round(training_time, 1),
             "num_train": len(splits["train"]),
             "num_val": len(splits["val"]),
             "num_test": len(splits["test"]),
