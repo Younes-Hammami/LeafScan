@@ -1,292 +1,99 @@
 ﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>LeafScan — Diagnostic IA par Vision par Ordinateur</title>
-<meta name="description" content="Diagnostic de maladies des plantes par CNN + Grad-CAM — ENIS Sfax"/>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
-<style>
-  @import url('style.css');
-
-  /* ── Grad-CAM Card ─────────────────────────────── */
-  .gradcam-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 24px;
-    margin-top: 16px;
-  }
-
-  .gradcam-images {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 16px;
-  }
-
-  .gradcam-side {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .gradcam-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .gradcam-side img {
-    width: 100%;
-    border-radius: 12px;
-    object-fit: cover;
-    border: 1px solid var(--border);
-    aspect-ratio: 1;
-  }
-
-  .gradcam-info {
-    margin-top: 14px;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.7;
-    font-family: 'JetBrains Mono', monospace;
-    padding: 12px;
-    background: rgba(56,189,248,.05);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 8px 8px 0;
-  }
-
-  .gradcam-legend {
-    display: flex;
-    gap: 16px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .legend-dot {
-    width: 12px; height: 12px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-
-  .gradcam-loading {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 40px;
-    color: var(--muted);
-    font-size: 13px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .gradcam-spinner {
-    width: 32px; height: 32px;
-    border: 2px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3f5a1e">
+<title>LeafScan</title>
+<meta name="description" content="Diagnostic des maladies des feuilles par photo : olivier, pommier, tomate, vigne, poivron.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-
-<!-- CAMERA MODAL -->
-<div class="modal-overlay" id="cam-modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <span class="modal-head-title">📷 Capture feuille</span>
-      <button class="modal-x" id="cam-close">✕</button>
-    </div>
-    <video id="cam-video" autoplay playsinline></video>
-    <canvas id="cam-canvas"></canvas>
-    <div class="modal-foot">
-      <button class="modal-btn" id="cam-cancel">Annuler</button>
-      <button class="modal-btn primary" id="cam-capture">📸 Capturer</button>
-    </div>
-  </div>
-</div>
-
-<!-- NAV -->
-<nav>
-  <a href="index.html" class="brand">
-    <div class="brand-icon">🌿</div>
-    Leaf<span>Scan</span>
-  </a>
-  <div class="nav-right">
-    <div class="api-status" id="api-status">
-      <div class="api-dot-indicator"></div>
-      <span id="api-label">localhost:5001</span>
-    </div>
-    <a href="dashboard.html" class="nav-btn">📊 Dashboard</a>
-  </div>
-</nav>
-
-<!-- MAIN -->
-<main>
-
-  <!-- ── LEFT PANEL ── -->
-  <div class="left-panel">
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🌿</span>
     <div>
-      <div class="page-title">Diagnostic<br/><span class="accent">Foliaire</span> IA</div>
-      <p class="page-sub">
-        Uploadez une photo de feuille. Notre CNN analyse l'image
-        et génère un diagnostic avec une carte <strong>Grad-CAM</strong>
-        pour visualiser les zones d'attention du modèle.
-      </p>
-    </div>
-
-    <div class="upload-card">
-      <div class="card-header">
-        <span class="card-label" id="input-label">// upload image</span>
-        <span class="card-badge">POST /predict</span>
-      </div>
-
-      <div class="drop-zone" id="drop-zone">
-        <input type="file" id="file-input" accept="image/*"/>
-        <img id="preview-img" alt="preview"/>
-        <div id="drop-content">
-          <div class="drop-icon-wrap">🍃</div>
-          <div class="drop-title">Déposer une photo ici</div>
-          <div class="drop-sub">JPG · PNG · WEBP — max 10 MB</div>
-          <div class="drop-or">— ou —</div>
-          <button class="cam-btn" id="cam-open" type="button">📷 Utiliser la caméra</button>
-        </div>
-      </div>
-
-      <button class="analyze-btn" id="analyze-btn" disabled>
-        <span id="btn-label">🔬 Analyser la feuille</span>
-        <div class="spinner" id="spinner"></div>
-      </button>
-    </div>
-
-    <div class="stats-row">
-      <div class="stat-box"><div class="stat-val">CNN</div><div class="stat-lbl">modèle</div></div>
-      <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">classes</div></div>
-      <div class="stat-box"><div class="stat-val">Grad-CAM</div><div class="stat-lbl">interprétabilité</div></div>
-    </div>
-
-    <div class="err-box" id="err-box"></div>
-  </div>
-
-  <!-- ── RIGHT PANEL ── -->
-  <div class="right-panel">
-
-    <div id="empty-state">
-      <div class="empty-icon">🔬</div>
-      <div class="empty-title">Aucune analyse en cours</div>
-      <div class="empty-sub">
-        Uploadez une photo de feuille<br/>
-        pour obtenir un diagnostic + carte Grad-CAM.
-      </div>
-    </div>
-
-    <div id="result-area">
-
-      <!-- DIAGNOSIS -->
-      <div class="diag-card result-animate">
-        <div class="card-header">
-          <span class="card-label">// résultat CNN</span>
-          <span class="card-badge" id="file-badge">—</span>
-        </div>
-        <div class="diag-top">
-          <div class="diag-emoji" id="diag-emoji">—</div>
-          <div class="diag-info">
-            <div class="diag-tag">DIAGNOSTIC</div>
-            <div class="diag-name" id="diag-name">—</div>
-            <div class="diag-conf" id="diag-conf">—</div>
-          </div>
-          <div class="ring-wrap">
-            <svg viewBox="0 0 60 60" width="68" height="68">
-              <circle class="ring-track" cx="30" cy="30" r="26"/>
-              <circle class="ring-fill" id="ring-arc" cx="30" cy="30" r="26"/>
-            </svg>
-            <div class="ring-pct" id="ring-pct">—</div>
-          </div>
-        </div>
-        <div class="prob-wrap">
-          <div class="prob-hdr">PROBABILITÉS</div>
-          <div id="prob-bars"></div>
-        </div>
-      </div>
-
-      <!-- GRAD-CAM VISUALIZATION -->
-      <div class="gradcam-card result-animate" style="animation-delay:.1s" id="gradcam-card">
-        <div class="card-header">
-          <span class="card-label">// grad-cam · zones d'attention</span>
-          <span class="card-badge">Interprétabilité</span>
-        </div>
-        <div id="gradcam-content">
-          <div class="gradcam-loading" id="gradcam-loading">
-            <div class="gradcam-spinner"></div>
-            <span>Génération de la carte Grad-CAM...</span>
-          </div>
-          <div id="gradcam-result" style="display:none">
-            <div class="gradcam-images">
-              <div class="gradcam-side">
-                <div class="gradcam-label">Image originale</div>
-                <img id="gradcam-original" alt="Image originale"/>
-              </div>
-              <div class="gradcam-side">
-                <div class="gradcam-label">Carte Grad-CAM</div>
-                <img id="gradcam-heatmap" alt="Carte Grad-CAM"/>
-              </div>
-            </div>
-            <div class="gradcam-info">
-              La carte de chaleur montre les régions qui ont le plus influencé la décision du CNN.
-              <div class="gradcam-legend">
-                <div class="legend-item">
-                  <div class="legend-dot" style="background:#ff2200"></div>
-                  Très influent
-                </div>
-                <div class="legend-item">
-                  <div class="legend-dot" style="background:#ffcc00"></div>
-                  Moyennement influent
-                </div>
-                <div class="legend-item">
-                  <div class="legend-dot" style="background:#0044ff"></div>
-                  Peu influent
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TREATMENT -->
-      <div class="treat-card result-animate" style="animation-delay:.2s">
-        <div class="card-header">
-          <span class="card-label">// recommandations de traitement</span>
-        </div>
-        <div id="treat-items"></div>
-      </div>
-
+      <h1>LeafScan</h1>
+      <p>Diagnostic des feuilles par photo</p>
     </div>
   </div>
+</header>
+
+<main>
+  <!-- Étape 1 : culture -->
+  <section class="card" id="step-crop">
+    <h2><span class="num">1</span> Quelle culture ?</h2>
+    <div class="crops" id="crops" role="radiogroup" aria-label="Culture">
+      <p class="muted">Chargement…</p>
+    </div>
+  </section>
+
+  <!-- Étape 2 : photo -->
+  <section class="card" id="step-photo" aria-disabled="true">
+    <h2><span class="num">2</span> Photographiez une feuille</h2>
+
+    <div class="pick">
+      <label class="btn btn-primary" for="file-camera">📷 Prendre une photo</label>
+      <label class="btn btn-ghost" for="file-gallery">🖼️ Choisir dans la galerie</label>
+      <input type="file" id="file-camera" accept="image/*" capture="environment" hidden>
+      <input type="file" id="file-gallery" accept="image/*" hidden>
+    </div>
+
+    <div class="preview" id="preview" hidden>
+      <img id="preview-img" alt="Photo de la feuille à analyser">
+    </div>
+
+    <ul class="tips">
+      <li>Une seule feuille, bien au centre</li>
+      <li>Fond uni (feuille de papier, main, table)</li>
+      <li>À la lumière du jour, sans flou</li>
+    </ul>
+
+    <button class="btn btn-primary btn-wide" id="analyze" disabled>Analyser la feuille</button>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Résultat -->
+  <section class="card result" id="result" hidden aria-live="polite">
+    <div class="verdict" id="verdict">
+      <span class="badge" id="r-badge"></span>
+      <h2 id="r-label"></h2>
+      <p class="muted" id="r-crop"></p>
+      <div class="meter" aria-hidden="true"><span id="r-meter"></span></div>
+      <p class="confidence">Confiance : <strong id="r-conf"></strong></p>
+    </div>
+
+    <p class="warn" id="r-low" hidden>
+      ⚠️ Diagnostic incertain. Reprenez la photo de plus près, sur un fond uni et à la lumière du jour.
+    </p>
+
+    <div class="advice" id="r-advice"></div>
+    <p class="review" id="r-review"></p>
+
+    <h3>Où le modèle a regardé</h3>
+    <div class="images">
+      <figure><img id="r-image" alt="Photo envoyée"><figcaption>Votre photo</figcaption></figure>
+      <figure><img id="r-gradcam" alt="Carte Grad-CAM"><figcaption>Zones décisives (rouge = important)</figcaption></figure>
+    </div>
+
+    <h3>Toutes les possibilités</h3>
+    <div class="probs" id="r-probs"></div>
+
+    <button class="btn btn-primary btn-wide" id="again">Nouveau diagnostic</button>
+  </section>
 </main>
 
-<script>
-  window.ENV = { API_URL: "{{ api_url }}" };
-</script>
-<script src="config.js"></script>
+<footer>
+  <p>Projet de vision par ordinateur — ENIS Sfax</p>
+  <p class="muted" id="model-name"></p>
+</footer>
+
+<div class="loading" id="loading" hidden>
+  <div class="spinner"></div>
+  <p>Analyse en cours…</p>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>

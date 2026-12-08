@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>LeafScan demo stage</title>
+<style>
+  :root { --brand:#3f5a1e; --brand2:#5b7d2b; --cream:#f6f3ea; --ink:#1f2a14; --muted:#5f664f; --accent:#e9a23b; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; font-family: "Segoe UI", system-ui, sans-serif; color:var(--ink); }
+  body { background: radial-gradient(circle at 20% 30%, #ffffff 0, var(--cream) 55%, #ebe5d3 100%); }
+
+  /* Téléphone */
+  .phone { position:absolute; left:250px; top:44px; width:475px; height:992px; border-radius:58px; background:#111;
+           box-shadow: 0 30px 80px rgba(40,50,20,.35); padding:18px; }
+  .phone::before { content:""; position:absolute; top:26px; left:50%; transform:translateX(-50%); width:120px; height:26px; border-radius:14px; background:#000; z-index:3; }
+  .screen { width:439px; height:956px; border-radius:42px; overflow:hidden; background:#fff; position:relative; }
+  #phone { width:390px; height:849px; border:0; transform:scale(1.1256); transform-origin:0 0; }
+
+  /* Légendes */
+  .panel { position:absolute; left:860px; top:0; width:960px; height:1080px; display:flex; flex-direction:column; justify-content:center; }
+  .step { font-size:30px; font-weight:700; color:var(--brand2); letter-spacing:1px; text-transform:uppercase; min-height:42px; }
+  .title { font-size:68px; font-weight:800; line-height:1.1; margin:14px 0 22px; }
+  .text { font-size:36px; line-height:1.45; color:var(--muted); }
+  .text b { color:var(--ink); }
+  .fade { transition: opacity .45s ease, transform .45s ease; }
+  .hidden { opacity:0; transform: translateY(14px); }
+  .brandmark { position:absolute; right:60px; bottom:44px; font-size:26px; color:var(--muted); }
+
+  /* Tap */
+  .tap { position:absolute; width:70px; height:70px; margin:-35px 0 0 -35px; border-radius:50%; background:rgba(233,162,59,.55);
+         border:4px solid rgba(233,162,59,.95); pointer-events:none; z-index:20; animation: tap .9s ease-out forwards; }
+  @keyframes tap { 0%{transform:scale(.3);opacity:1} 100%{transform:scale(1.6);opacity:0} }
+
+  /* Cartes plein écran */
+  .card { position:absolute; inset:0; z-index:30; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+          background: linear-gradient(135deg, #2f4516 0%, var(--brand) 45%, #6d8f35 100%); color:#fff; transition: opacity .7s ease; }
+  .card.off { opacity:0; pointer-events:none; }
+  .card h1 { font-size:120px; margin:0; letter-spacing:2px; }
+  .card h2 { font-size:48px; font-weight:500; margin:18px 0 0; opacity:.95; }
+  .card .small { font-size:32px; opacity:.85; margin-top:56px; line-height:1.6; }
+  .leaf { font-size:110px; }
+
+  .how { display:flex; gap:40px; margin-top:60px; }
+  .how div { width:320px; background:rgba(255,255,255,.12); border-radius:28px; padding:34px 24px; font-size:32px; line-height:1.35; }
+  .how span { display:block; font-size:72px; margin-bottom:12px; }
+
+  .res { display:grid; grid-template-columns: 820px 900px; gap:60px; align-items:center; text-align:left; margin-top:40px; }
+  .res table { border-collapse:collapse; font-size:32px; background:rgba(255,255,255,.1); border-radius:20px; overflow:hidden; }
+  .res th, .res td { padding:16px 22px; border-bottom:1px solid rgba(255,255,255,.18); }
+  .res th { font-weight:600; opacity:.85; font-size:26px; text-align:left; }
+  .res td.n { text-align:right; font-variant-numeric: tabular-nums; }
+  .res tr.best td { background:rgba(233,162,59,.35); font-weight:700; }
+  .res img { width:900px; border-radius:16px; background:#fff; padding:10px; }
+  .res ul { font-size:30px; line-height:1.5; margin:28px 0 0; padding-left:34px; }
+</style>
+</head>
+<body>
+
+<div class="phone"><div class="screen"><iframe id="phone" src="/"></iframe></div></div>
+
+<div class="panel">
+  <div class="step fade" id="step"></div>
+  <div class="title fade" id="title"></div>
+  <div class="text fade" id="text"></div>
+</div>
+<div class="brandmark">LeafScan · ENIS Sfax</div>
+
+<!-- Carte titre -->
+<div class="card" id="card-title">
+  <div class="leaf">🌿</div>
+  <h1>LeafScan</h1>
+  <h2>Diagnostic des maladies des feuilles par photo</h2>
+  <div class="small">Wajdi Trichelli · Med Aziz Smieh · Younes Hammami<br>Vision par ordinateur — ENIS Sfax</div>
+</div>
+
+<!-- Comment ça marche -->
+<div class="card off" id="card-how">
+  <h2 style="font-size:64px;font-weight:800;margin:0">Comment ça marche</h2>
+  <div class="how">
+    <div><span>🌱</span>L'agriculteur choisit sa culture</div>
+    <div><span>📷</span>Il photographie une feuille</div>
+    <div><span>🧠</span>Un seul modèle EfficientNet-B0, une tête par culture</div>
+    <div><span>💊</span>Diagnostic, carte Grad-CAM et conseils</div>
+  </div>
+</div>
+
+<!-- Résultat clé -->
+<div class="card off" id="card-res">
+  <h2 style="font-size:60px;font-weight:800;margin:0">Un seul modèle, 5 cultures, sans oublier</h2>
+  <div class="res">
+    <div>
+      <table>
+        <tr><th>Après les 5 cultures (test)</th><th>Moyenne</th><th>Tomate</th><th>Olivier</th></tr>
+        <tr><td>Fine-tuning simple</td><td class="n">92,9 %</td><td class="n">84,3 %</td><td class="n">93,2 %</td></tr>
+        <tr class="best"><td>Métaplasticité (nous)</td><td class="n">94,9 %</td><td class="n">94,2 %</td><td class="n">94,6 %</td></tr>
+        <tr><td>Backbone figé</td><td class="n">92,0 %</td><td class="n">86,3 %</td><td class="n">94,6 %</td></tr>
+      </table>
+      <ul>
+        <li>Sans protection, apprendre la tomate fait chuter l'olivier à <b>80 %</b> et le pommier à <b>67 %</b></li>
+        <li>La métaplasticité protège les poids importants et garde chaque culture à moins de 2 points</li>
+      </ul>
+    </div>
+    <img src="/fig/retention.png" alt="">
+  </div>
+</div>
+
+<!-- Fin -->
+<div class="card off" id="card-end">
+  <div class="leaf">🌿</div>
+  <h1>LeafScan</h1>
+  <h2>Olivier · Pommier · Tomate · Vigne · Poivron</h2>
+  <div class="small">Conseils indicatifs, à valider par un agronome<br>Merci !</div>
+</div>
+
+<script>
+  function show(id) { document.querySelectorAll('.card').forEach(c => c.classList.toggle('off', c.id !== id)); }
+  function hideCards() { document.querySelectorAll('.card').forEach(c => c.classList.add('off')); }
+  function caption(step, title, text) {
+    const els = ['step', 'title', 'text'].map(i => document.getElementById(i));
+    els.forEach(e => e.classList.add('hidden'));
+    setTimeout(() => {
+      els[0].textContent = step; els[1].innerHTML = title; els[2].innerHTML = text;
+      els.forEach(e => e.classList.remove('hidden'));
+    }, 380);
+  }
+  function tap(x, y) {
+    const d = document.createElement('div'); d.className = 'tap';
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
+  }
+</script>
+</body>
+</html>
