@@ -284,12 +284,35 @@ def label_of(r):
     return {"naive": "naive (m=0)", "frozen": "backbone figé", "separate": "modèle séparé"}[r["method"]]
 
 
+# Une couleur par famille de méthodes (nuances pour les valeurs de la grille) : plus de collision
+# naive / modèle séparé comme avec la palette tab10 à 10 couleurs pour 11 expériences.
+FAMILY_COLORS = {"naive": ["#2563eb"], "separate": ["#7c3aed"], "frozen": ["#6b7280"],
+                 "meta": ["#86efac", "#22c55e", "#15803d", "#14532d"], "ewc": ["#fdba74", "#f97316", "#c2410c", "#7c2d12"]}
+FAMILY_MARKERS = {"naive": "o", "separate": "D", "frozen": "x", "meta": "s", "ewc": "^"}
+
+
+def run_style(r, i=0):
+    fam = [x for x in RUN_ORDER.get(r["method"], [])]
+    shades = FAMILY_COLORS[r["method"]]
+    k = fam.index(r["name"]) if r["name"] in fam else 0
+    return {"color": shades[min(k, len(shades) - 1)], "marker": FAMILY_MARKERS[r["method"]],
+            "ls": "--" if r["method"] == "ewc" else "-"}
+
+
+RUN_ORDER = {}      # {méthode: [noms des expériences dans l'ordre de la grille]}, rempli par set_run_order()
+
+
+def set_run_order(runs):
+    RUN_ORDER.clear()
+    for r in runs:
+        RUN_ORDER.setdefault(r["method"], []).append(r["name"])
+
+
 def plot_curves(runs, ref_val, tol, path):
     fig, axes = plt.subplots(1, 2, figsize=(15, 5.5))
-    cmap = plt.get_cmap("tab10")
     for i, r in enumerate(runs):
         h = r["history"]
-        style = dict(marker="o", ms=3, color=cmap(i % 10), label=label_of(r))
+        style = dict(ms=3.5, label=label_of(r), **run_style(r, i))
         axes[0].plot(h["epoch"], h["olive_val_acc"], **style)
         axes[1].plot(h["epoch"], h["apple_val_macro_f1"], **style)
     axes[0].axhline(ref_val, color="black", lw=1, label="olive avant pommes")
@@ -309,13 +332,16 @@ def plot_curves(runs, ref_val, tol, path):
 
 def plot_tradeoff(runs, ref_test, path):
     fig, ax = plt.subplots(figsize=(8.5, 6.5))
-    cmap = plt.get_cmap("tab10")
     for i, r in enumerate(runs):
+        color = run_style(r, i)["color"]
         for key, marker in (("constrained", "o"), ("unconstrained", "x")):
             s = r["selections"].get(key)
-            if s:
-                ax.scatter(s["test"]["apple"]["macro_f1"], s["test"]["olive"]["accuracy"], marker=marker, s=80,
-                           color=cmap(i % 10), label=f"{label_of(r)} ({'contraint' if key == 'constrained' else 'non contraint'})")
+            if not s or (key == "unconstrained" and r.get("same_checkpoint")):
+                continue        # contraint = non contraint : un seul point
+            tag = ("" if r.get("same_checkpoint") else
+                   " (contraint)" if key == "constrained" else " (non contraint)")
+            ax.scatter(s["test"]["apple"]["macro_f1"], s["test"]["olive"]["accuracy"], marker=marker, s=80,
+                       color=color, edgecolors="black", linewidths=0.4, label=f"{label_of(r)}{tag}")
     ax.axhline(ref_test, color="black", lw=1, label="olive avant pommes")
     ax.set_xlabel("Macro-F1 pomme, test (%)  →  apprend mieux")
     ax.set_ylabel("Accuracy olive, test (%)  →  oublie moins")
@@ -332,10 +358,11 @@ def plot_importance(fisher, calib, path):
     pos = v[v > 0]
     fig, ax = plt.subplots(figsize=(9, 4.8))
     ax.hist(np.log10(pos), bins=120, color="#16a34a", alpha=0.8)
-    for c in calib:
+    for i, c in enumerate(sorted(calib, key=lambda c: c["omega_q"])):    # étiquettes en escalier : lisibles
         ax.axvline(np.log10(c["omega_q"]), color="#dc2626", ls="--", lw=1)
-        ax.text(np.log10(c["omega_q"]), ax.get_ylim()[1] * 0.95, f" top {c['protect_frac']:.0%}\n m={c['m']:.2g}",
-                fontsize=8, va="top", color="#dc2626")
+        ax.text(np.log10(c["omega_q"]), ax.get_ylim()[1] * (0.97 - 0.13 * i),
+                f" top {c['protect_frac']:.0%}\n m={c['m']:.2g}", fontsize=8, va="top", color="#dc2626",
+                bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1))
     ax.set_xlabel("log10(importance Ω)  (Fisher diagonale, olive)")
     ax.set_ylabel("Nombre de poids")
     ax.set_title(f"Distribution de l'importance des {v.size:,} poids partagés ({(v == 0).mean():.1%} à zéro)",
@@ -486,6 +513,7 @@ def main():
     chosen = {"meta": pick("meta", "protect_frac", a.protect_fracs),
               "ewc": pick("ewc", "lambda_mult", a.ewc_lambda_mult)}
 
+    set_run_order(runs)
     plot_curves(runs, ctx["olive_ref_val"]["accuracy"], a.retention_tol, out_results / "continual_curves.png")
     plot_tradeoff(runs, ctx["olive_ref_test"]["accuracy"], out_results / "continual_tradeoff.png")
 

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "healthy",
+    "label_fr": "Feuille saine",
+    "color": "#22c55e",
+    "source_folder": "Pepper,_bell___healthy",
+    "advice_fr": {
+      "status": "Aucun symptôme visible : la feuille de poivron semble saine.",
+      "treatment": "Aucun traitement nécessaire.",
+      "action": "Continuer la surveillance, surtout sous serre et par temps chaud et humide.",
+      "prevention": "Irriguer au goutte-à-goutte, aérer la serre et faire une rotation des cultures."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "bacterial_spot",
+    "label_fr": "Gale bactérienne (Xanthomonas spp.)",
+    "color": "#b91c1c",
+    "source_folder": "Pepper,_bell___Bacterial_spot",
+    "advice_fr": {
+      "status": "Gale bactérienne détectée : petites taches brunes d'aspect huileux, qui peuvent provoquer la chute des feuilles.",
+      "treatment": "Les produits à base de cuivre peuvent ralentir la maladie sans la guérir. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Retirer les feuilles très atteintes et ne pas travailler dans la culture quand le feuillage est mouillé.",
+      "prevention": "Utiliser des semences et des plants sains, désinfecter les outils, éviter l'aspersion et faire une rotation d'au moins deux ans."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  }
+]

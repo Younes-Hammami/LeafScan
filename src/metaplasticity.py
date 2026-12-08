@@ -117,6 +117,30 @@ def compute_fisher_minibatch(model, crop, dataset, named_params, device, batch_s
     return {name: acc / nb for (name, _), acc in zip(named_params, fisher)}
 
 
+def accumulate_importance(importances, mode="sum"):
+    """
+    Importance cumulée sur plusieurs cultures déjà apprises (une Fisher par culture, mêmes clés).
+      - "sum" (défaut, comme EWC en ligne) : Ω = Σ_k F_k ;
+      - "max" : Ω = max_k F_k, un poids est protégé autant que pour la culture où il compte le plus.
+    """
+    importances = list(importances)
+    if not importances:
+        raise ValueError("accumulate_importance: empty list")
+    keys = list(importances[0])
+    if any(list(imp) != keys for imp in importances[1:]):
+        raise KeyError("accumulate_importance: the importances do not cover the same parameters")
+    out = {}
+    for k in keys:
+        stack = torch.stack([imp[k].float() for imp in importances])
+        if mode == "sum":
+            out[k] = stack.sum(0)
+        elif mode == "max":
+            out[k] = stack.max(0).values
+        else:
+            raise ValueError(f"Unknown accumulation mode '{mode}' (sum | max)")
+    return out
+
+
 def flatten(importance):
     return torch.cat([v.detach().flatten().float().cpu() for v in importance.values()])
 

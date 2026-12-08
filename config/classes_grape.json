@@ -1,0 +1,54 @@
+[
+  {
+    "id": "healthy",
+    "label_fr": "Feuille saine",
+    "color": "#22c55e",
+    "source_folder": "Grape___healthy",
+    "advice_fr": {
+      "status": "Aucun symptôme visible : la feuille de vigne semble saine.",
+      "treatment": "Aucun traitement nécessaire.",
+      "action": "Continuer la surveillance, surtout au printemps et après les pluies.",
+      "prevention": "Tailler pour aérer les grappes, bien gérer l'enherbement et équilibrer la fertilisation."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "black_rot",
+    "label_fr": "Black-rot (Guignardia bidwellii)",
+    "color": "#1f2937",
+    "source_folder": "Grape___Black_rot",
+    "advice_fr": {
+      "status": "Black-rot détecté : taches brun-rouge bordées de noir sur les feuilles ; les grains peuvent se dessécher en « momies ».",
+      "treatment": "Appliquer un fongicide homologué contre le black-rot, surtout de la floraison à la nouaison. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Enlever et détruire les feuilles et les grappes momifiées.",
+      "prevention": "Éliminer les momies et les sarments atteints à la taille d'hiver et favoriser l'aération de la végétation."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "esca",
+    "label_fr": "Esca (maladie du bois)",
+    "color": "#7c2d12",
+    "source_folder": "Grape___Esca_(Black_Measles)",
+    "advice_fr": {
+      "status": "Symptômes d'esca : feuilles « tigrées » (jaunissement ou rougissement entre les nervures, puis dessèchement). Maladie du bois du cep.",
+      "treatment": "Il n'existe pas de traitement curatif homologué sur la feuille.",
+      "action": "Marquer les ceps atteints, faire confirmer par un technicien et envisager le recépage ou l'arrachage des souches mortes.",
+      "prevention": "Tailler par temps sec, protéger les grosses plaies de taille et brûler les bois de taille infectés."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "leaf_blight",
+    "label_fr": "Tache foliaire (Isariopsis)",
+    "color": "#b45309",
+    "source_folder": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "advice_fr": {
+      "status": "Tache foliaire détectée : taches brunes irrégulières qui peuvent provoquer la chute des feuilles.",
+      "treatment": "Appliquer un fongicide homologué pour la vigne si l'attaque est importante. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Retirer les feuilles très atteintes et améliorer l'aération.",
+      "prevention": "Ramasser les feuilles tombées et éviter l'excès d'humidité dans la végétation."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  }
+]

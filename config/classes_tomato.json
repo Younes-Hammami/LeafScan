@@ -1,0 +1,132 @@
+[
+  {
+    "id": "healthy",
+    "label_fr": "Feuille saine",
+    "color": "#22c55e",
+    "source_folder": "Tomato___healthy",
+    "advice_fr": {
+      "status": "Aucun symptôme visible : la feuille de tomate semble saine.",
+      "treatment": "Aucun traitement nécessaire.",
+      "action": "Continuer la surveillance, surtout sous serre quand l'humidité est élevée.",
+      "prevention": "Aérer la serre, irriguer au goutte-à-goutte, éviter de mouiller le feuillage et faire une rotation des cultures."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "bacterial_spot",
+    "label_fr": "Gale bactérienne (Xanthomonas spp.)",
+    "color": "#b91c1c",
+    "source_folder": "Tomato___Bacterial_spot",
+    "advice_fr": {
+      "status": "Gale bactérienne détectée : petites taches brun foncé, parfois entourées d'un halo jaune. Maladie favorisée par la chaleur humide et les éclaboussures d'eau.",
+      "treatment": "Les produits à base de cuivre peuvent ralentir la maladie sans la guérir. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Retirer et détruire les feuilles très atteintes. Ne pas travailler dans la culture quand le feuillage est mouillé.",
+      "prevention": "Utiliser des semences et des plants sains, désinfecter les outils, éviter l'aspersion et faire une rotation d'au moins deux ans."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "early_blight",
+    "label_fr": "Alternariose (Alternaria solani)",
+    "color": "#a16207",
+    "source_folder": "Tomato___Early_blight",
+    "advice_fr": {
+      "status": "Alternariose détectée : taches brunes à anneaux concentriques (« en cible »), d'abord sur les vieilles feuilles du bas.",
+      "treatment": "Appliquer un fongicide homologué contre l'alternariose dès les premiers symptômes. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Enlever les feuilles basses atteintes et les sortir de la parcelle.",
+      "prevention": "Rotation des cultures, fertilisation équilibrée, paillage du sol et bonne aération du feuillage."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "late_blight",
+    "label_fr": "Mildiou (Phytophthora infestans)",
+    "color": "#7f1d1d",
+    "source_folder": "Tomato___Late_blight",
+    "advice_fr": {
+      "status": "Mildiou détecté : grandes taches brun-vert d'aspect huileux, avec un duvet blanc au revers par temps humide. La maladie peut détruire une culture en quelques jours.",
+      "treatment": "Intervenir rapidement avec un fongicide homologué contre le mildiou de la tomate. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Arracher et détruire les plants très atteints (ne pas les composter). Prévenir les voisins : la maladie se propage vite.",
+      "prevention": "Aérer la serre, éviter l'humidité sur les feuilles, ne pas planter près de pommes de terre et surveiller après chaque période pluvieuse."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "leaf_mold",
+    "label_fr": "Cladosporiose (Passalora fulva)",
+    "color": "#65a30d",
+    "source_folder": "Tomato___Leaf_Mold",
+    "advice_fr": {
+      "status": "Cladosporiose détectée : taches jaune pâle sur le dessus des feuilles et feutrage olive à brun au revers. Maladie typique des serres humides.",
+      "treatment": "Appliquer un fongicide homologué contre la cladosporiose si l'attaque progresse. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Retirer les feuilles atteintes et réduire l'humidité de la serre.",
+      "prevention": "Ventiler la serre, éviter la condensation la nuit, espacer les plants et choisir des variétés résistantes."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "septoria_leaf_spot",
+    "label_fr": "Septoriose (Septoria lycopersici)",
+    "color": "#ca8a04",
+    "source_folder": "Tomato___Septoria_leaf_spot",
+    "advice_fr": {
+      "status": "Septoriose détectée : nombreuses petites taches rondes à centre gris clair et bord brun, d'abord sur les feuilles du bas.",
+      "treatment": "Appliquer un fongicide homologué contre la septoriose. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Enlever les feuilles basses atteintes et éviter de mouiller le feuillage.",
+      "prevention": "Rotation des cultures, élimination des débris de culture et paillage pour limiter les éclaboussures du sol."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "spider_mites",
+    "label_fr": "Acariens tétranyques (Tetranychus urticae)",
+    "color": "#ea580c",
+    "source_folder": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "advice_fr": {
+      "status": "Attaque d'acariens détectée : feuilles ponctuées de jaune, puis bronzées, parfois avec de fines toiles au revers. Favorisée par la chaleur sèche.",
+      "treatment": "Utiliser un acaricide homologué si l'attaque est forte, en alternant les familles de produits pour éviter les résistances. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Vérifier le revers des feuilles à la loupe et traiter les foyers tôt.",
+      "prevention": "Maintenir une humidité suffisante, éliminer les mauvaises herbes hôtes et favoriser les auxiliaires (acariens prédateurs)."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "target_spot",
+    "label_fr": "Corynesporiose (Corynespora cassiicola)",
+    "color": "#9a3412",
+    "source_folder": "Tomato___Target_Spot",
+    "advice_fr": {
+      "status": "Corynesporiose détectée : taches brunes à anneaux, proches de l'alternariose, sur feuilles, tiges et fruits.",
+      "treatment": "Appliquer un fongicide homologué contre cette maladie. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Retirer les feuilles atteintes et améliorer la circulation de l'air.",
+      "prevention": "Éviter l'excès d'humidité, détruire les résidus de culture et faire une rotation."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "yellow_leaf_curl_virus",
+    "label_fr": "Virus des feuilles jaunes en cuillère (TYLCV)",
+    "color": "#facc15",
+    "source_folder": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "advice_fr": {
+      "status": "TYLCV détecté : feuilles petites, jaunies et enroulées vers le haut, plant rabougri. Virus transmis par l'aleurode (mouche blanche).",
+      "treatment": "Aucun traitement ne guérit un plant infecté. La lutte vise l'aleurode, avec des moyens homologués. Utiliser uniquement un produit homologué en Tunisie pour cet usage et respecter la dose et le délai avant récolte indiqués sur l'étiquette.",
+      "action": "Arracher et détruire les plants atteints. Poser des pièges jaunes englués pour suivre les aleurodes.",
+      "prevention": "Planter des variétés tolérantes au TYLCV, utiliser des filets insect-proof sous serre et éliminer les mauvaises herbes hôtes."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  },
+  {
+    "id": "mosaic_virus",
+    "label_fr": "Virus de la mosaïque (ToMV)",
+    "color": "#84cc16",
+    "source_folder": "Tomato___Tomato_mosaic_virus",
+    "advice_fr": {
+      "status": "Mosaïque détectée : marbrure vert clair et vert foncé sur les feuilles, parfois déformées. Le virus se transmet par contact (mains, outils).",
+      "treatment": "Aucun traitement ne guérit un plant infecté.",
+      "action": "Arracher les plants atteints, se laver les mains et désinfecter les outils après les avoir touchés.",
+      "prevention": "Utiliser des semences saines et des variétés résistantes, et désinfecter régulièrement outils et structures."
+    },
+    "advice_review": "Conseils indicatifs, à valider par un agronome (CRDA, technicien de terrain) avant diffusion."
+  }
+]
