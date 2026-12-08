@@ -1,0 +1,46 @@
+[
+  {
+    "id": "healthy",
+    "label_fr": "Feuille saine",
+    "color": "#22c55e",
+    "advice_fr": {
+      "status": "Aucun symptôme visible : la feuille de pommier semble saine.",
+      "treatment": "Aucun traitement nécessaire.",
+      "action": "Continuer la surveillance régulière du verger, surtout après les périodes pluvieuses du printemps.",
+      "prevention": "Tailler pour aérer la frondaison, ramasser les feuilles tombées en automne et équilibrer la fertilisation."
+    }
+  },
+  {
+    "id": "multiple_diseases",
+    "label_fr": "Plusieurs maladies",
+    "color": "#ef4444",
+    "advice_fr": {
+      "status": "Plusieurs maladies semblent présentes sur la même feuille (par exemple tavelure et rouille).",
+      "treatment": "Faire confirmer le diagnostic par un technicien avant de traiter, car les produits diffèrent selon la maladie.",
+      "action": "Isoler les arbres les plus atteints dans le suivi et photographier plusieurs feuilles pour confirmer.",
+      "prevention": "Appliquer les mesures de prévention de chacune des maladies identifiées."
+    }
+  },
+  {
+    "id": "rust",
+    "label_fr": "Rouille du pommier (Gymnosporangium)",
+    "color": "#f97316",
+    "advice_fr": {
+      "status": "Rouille détectée : taches jaune-orangé sur le dessus des feuilles. Le champignon alterne entre le pommier et le genévrier.",
+      "treatment": "Appliquer un fongicide homologué contre la rouille du pommier au printemps, de la floraison jusqu'à quelques semaines après. Respecter la dose indiquée sur l'étiquette.",
+      "action": "Retirer les feuilles très atteintes. Repérer les genévriers proches du verger, qui hébergent le champignon en hiver.",
+      "prevention": "Éloigner ou éliminer les genévriers voisins si possible et privilégier des variétés peu sensibles."
+    }
+  },
+  {
+    "id": "scab",
+    "label_fr": "Tavelure du pommier (Venturia inaequalis)",
+    "color": "#a16207",
+    "advice_fr": {
+      "status": "Tavelure détectée : taches brun-olive veloutées sur les feuilles, qui peuvent aussi atteindre les fruits.",
+      "treatment": "Appliquer un fongicide préventif (par exemple à base de cuivre en début de saison, puis un produit homologué) avant les pluies du printemps. Respecter la dose indiquée sur l'étiquette.",
+      "action": "Ramasser et détruire ou broyer les feuilles tombées : le champignon y passe l'hiver.",
+      "prevention": "Aérer l'arbre par la taille, éviter de mouiller le feuillage et choisir des variétés résistantes à la tavelure."
+    }
+  }
+]

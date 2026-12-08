@@ -12,3 +12,4 @@ __pycache__/
 
 # Kaggle upload bundle (rebuild with kaggle/build_code_zip.py)
 kaggle/*.zip
+*.pt

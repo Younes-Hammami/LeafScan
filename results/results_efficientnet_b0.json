@@ -1,0 +1,204 @@
+{
+  "model": "efficientnet_b0",
+  "categories": [
+    "Healthy",
+    "olive_peacock_spot",
+    "aculus_olearius"
+  ],
+  "test": {
+    "accuracy": 94.59,
+    "loss": 0.1529,
+    "best_val_accuracy": 98.74,
+    "best_val_loss": 0.0477,
+    "best_epoch": 12
+  },
+  "config": {
+    "model": "efficientnet_b0",
+    "epochs": 15,
+    "max_epochs": 15,
+    "early_stopping_patience": 5,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "freeze_epochs": 3,
+    "head_learning_rate": 0.001,
+    "image_size": [
+      224,
+      224
+    ],
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "num_workers": 2,
+    "training_time_s": 237.9,
+    "num_train": 2242,
+    "num_val": 396,
+    "num_test": 573,
+    "num_excluded": 189,
+    "val_source": "stratified 15% of deduplicated train (seed=42)",
+    "total_params": 4011391,
+    "pretrained": true,
+    "class_weights": [
+      1.1462,
+      0.7377,
+      1.2952
+    ],
+    "seed": 42
+  },
+  "history": {
+    "train_loss": [
+      0.6102,
+      0.3221,
+      0.2478,
+      0.358,
+      0.1938,
+      0.1222,
+      0.1097,
+      0.0761,
+      0.1091,
+      0.06,
+      0.0816,
+      0.0602,
+      0.0548,
+      0.0575,
+      0.0464
+    ],
+    "val_loss": [
+      0.391,
+      0.3517,
+      0.2732,
+      0.1727,
+      0.1152,
+      0.1017,
+      0.0901,
+      0.0723,
+      0.0538,
+      0.0688,
+      0.0571,
+      0.0477,
+      0.0554,
+      0.059,
+      0.0649
+    ],
+    "train_acc": [
+      78.46,
+      90.28,
+      92.55,
+      86.84,
+      92.82,
+      95.45,
+      95.76,
+      97.06,
+      96.12,
+      97.81,
+      96.74,
+      97.9,
+      97.95,
+      97.9,
+      98.04
+    ],
+    "val_acc": [
+      90.15,
+      88.64,
+      92.93,
+      94.7,
+      96.21,
+      96.97,
+      96.97,
+      97.22,
+      98.48,
+      97.98,
+      98.48,
+      98.74,
+      98.23,
+      98.23,
+      97.98
+    ],
+    "lr": [
+      0.001,
+      0.001,
+      0.001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ],
+    "phase": [
+      "frozen",
+      "frozen",
+      "frozen",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full",
+      "full"
+    ],
+    "epoch_time_s": [
+      15.7,
+      15.1,
+      14.9,
+      16.2,
+      16.1,
+      16.0,
+      16.5,
+      16.0,
+      15.8,
+      15.9,
+      15.6,
+      16.1,
+      15.8,
+      15.7,
+      16.0
+    ]
+  },
+  "confusion_matrix": [
+    [
+      112,
+      4,
+      3
+    ],
+    [
+      7,
+      246,
+      7
+    ],
+    [
+      6,
+      4,
+      184
+    ]
+  ],
+  "per_class": {
+    "Healthy": {
+      "precision": 89.6,
+      "recall": 94.12,
+      "f1": 91.8,
+      "support": 119
+    },
+    "olive_peacock_spot": {
+      "precision": 96.85,
+      "recall": 94.62,
+      "f1": 95.72,
+      "support": 260
+    },
+    "aculus_olearius": {
+      "precision": 94.85,
+      "recall": 94.85,
+      "f1": 94.85,
+      "support": 194
+    }
+  }
+}

@@ -1,0 +1,379 @@
+{
+ "name": "meta_top20pct",
+ "method": "meta",
+ "m": 66746.89776292555,
+ "protect_frac": 0.2,
+ "history": {
+  "epoch": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "phase": [
+   "head",
+   "head",
+   "head",
+   "full",
+   "full",
+   "full",
+   "full",
+   "full",
+   "full",
+   "full",
+   "full",
+   "full"
+  ],
+  "train_loss": [
+   1.1923,
+   0.9583,
+   0.8799,
+   0.7716,
+   0.5672,
+   0.4818,
+   0.4031,
+   0.3396,
+   0.3439,
+   0.3236,
+   0.277,
+   0.1943
+  ],
+  "apple_val_loss": [
+   0.8943,
+   0.7358,
+   0.6804,
+   0.4598,
+   0.3672,
+   0.3006,
+   0.266,
+   0.3595,
+   0.2881,
+   0.2477,
+   0.214,
+   0.2523
+  ],
+  "apple_val_acc": [
+   73.99,
+   77.66,
+   81.68,
+   85.71,
+   86.45,
+   89.38,
+   90.84,
+   85.35,
+   89.74,
+   89.01,
+   93.04,
+   91.58
+  ],
+  "apple_val_macro_f1": [
+   66.02,
+   67.03,
+   72.99,
+   74.61,
+   75.85,
+   78.03,
+   79.62,
+   75.84,
+   82.52,
+   81.25,
+   85.08,
+   83.92
+  ],
+  "olive_val_acc": [
+   98.74,
+   98.74,
+   98.74,
+   98.74,
+   98.74,
+   98.74,
+   98.74,
+   98.99,
+   98.74,
+   98.99,
+   98.74,
+   98.74
+  ],
+  "olive_val_macro_f1": [
+   98.74,
+   98.74,
+   98.74,
+   98.69,
+   98.7,
+   98.7,
+   98.7,
+   99.01,
+   98.76,
+   98.99,
+   98.76,
+   98.76
+  ],
+  "lr": [
+   0.001,
+   0.001,
+   0.001,
+   0.0001,
+   0.0001,
+   0.0001,
+   0.0001,
+   0.0001,
+   0.0001,
+   0.0001,
+   0.0001,
+   0.0001
+  ],
+  "epoch_time_s": [
+   6.4,
+   6.4,
+   6.4,
+   8.3,
+   8.4,
+   8.3,
+   8.3,
+   8.3,
+   8.4,
+   8.4,
+   8.4,
+   8.3
+  ]
+ },
+ "train_time_s": 94.8,
+ "retention_floor_val_acc": 96.74,
+ "plasticity": {
+  "m": 66746.89776292555,
+  "mean_f": 0.7771585583686829,
+  "frac_f_below_0.5": 0.20000015199184418
+ },
+ "constraint_met": true,
+ "same_checkpoint": true,
+ "selections": {
+  "constrained": {
+   "epoch": 11,
+   "apple_val_macro_f1": 85.08,
+   "apple_val_acc": 93.04,
+   "olive_val_acc": 98.74,
+   "olive_val_macro_f1": 98.76,
+   "test": {
+    "apple": {
+     "accuracy": 92.67,
+     "macro_f1": 82.76,
+     "per_class": {
+      "healthy": {
+       "precision": 91.36,
+       "recall": 96.1,
+       "f1": 93.67,
+       "support": 77
+      },
+      "multiple_diseases": {
+       "precision": 46.15,
+       "recall": 46.15,
+       "f1": 46.15,
+       "support": 13
+      },
+      "rust": {
+       "precision": 94.62,
+       "recall": 94.62,
+       "f1": 94.62,
+       "support": 93
+      },
+      "scab": {
+       "precision": 98.84,
+       "recall": 94.44,
+       "f1": 96.59,
+       "support": 90
+      }
+     },
+     "confusion_matrix": [
+      [
+       74,
+       1,
+       2,
+       0
+      ],
+      [
+       3,
+       6,
+       3,
+       1
+      ],
+      [
+       2,
+       3,
+       88,
+       0
+      ],
+      [
+       2,
+       3,
+       0,
+       85
+      ]
+     ],
+     "loss": 0.2695
+    },
+    "olive": {
+     "accuracy": 95.11,
+     "macro_f1": 94.68,
+     "per_class": {
+      "Healthy": {
+       "precision": 91.06,
+       "recall": 94.12,
+       "f1": 92.56,
+       "support": 119
+      },
+      "olive_peacock_spot": {
+       "precision": 96.51,
+       "recall": 95.77,
+       "f1": 96.14,
+       "support": 260
+      },
+      "aculus_olearius": {
+       "precision": 95.83,
+       "recall": 94.85,
+       "f1": 95.34,
+       "support": 194
+      }
+     },
+     "confusion_matrix": [
+      [
+       112,
+       5,
+       2
+      ],
+      [
+       5,
+       249,
+       6
+      ],
+      [
+       6,
+       4,
+       184
+      ]
+     ],
+     "loss": 0.1604
+    },
+    "olive_acc_drop": -0.52
+   },
+   "checkpoint": "meta_top20pct__best.pth"
+  },
+  "unconstrained": {
+   "epoch": 11,
+   "apple_val_macro_f1": 85.08,
+   "apple_val_acc": 93.04,
+   "olive_val_acc": 98.74,
+   "olive_val_macro_f1": 98.76,
+   "test": {
+    "apple": {
+     "accuracy": 92.67,
+     "macro_f1": 82.76,
+     "per_class": {
+      "healthy": {
+       "precision": 91.36,
+       "recall": 96.1,
+       "f1": 93.67,
+       "support": 77
+      },
+      "multiple_diseases": {
+       "precision": 46.15,
+       "recall": 46.15,
+       "f1": 46.15,
+       "support": 13
+      },
+      "rust": {
+       "precision": 94.62,
+       "recall": 94.62,
+       "f1": 94.62,
+       "support": 93
+      },
+      "scab": {
+       "precision": 98.84,
+       "recall": 94.44,
+       "f1": 96.59,
+       "support": 90
+      }
+     },
+     "confusion_matrix": [
+      [
+       74,
+       1,
+       2,
+       0
+      ],
+      [
+       3,
+       6,
+       3,
+       1
+      ],
+      [
+       2,
+       3,
+       88,
+       0
+      ],
+      [
+       2,
+       3,
+       0,
+       85
+      ]
+     ],
+     "loss": 0.2695
+    },
+    "olive": {
+     "accuracy": 95.11,
+     "macro_f1": 94.68,
+     "per_class": {
+      "Healthy": {
+       "precision": 91.06,
+       "recall": 94.12,
+       "f1": 92.56,
+       "support": 119
+      },
+      "olive_peacock_spot": {
+       "precision": 96.51,
+       "recall": 95.77,
+       "f1": 96.14,
+       "support": 260
+      },
+      "aculus_olearius": {
+       "precision": 95.83,
+       "recall": 94.85,
+       "f1": 95.34,
+       "support": 194
+      }
+     },
+     "confusion_matrix": [
+      [
+       112,
+       5,
+       2
+      ],
+      [
+       5,
+       249,
+       6
+      ],
+      [
+       6,
+       4,
+       184
+      ]
+     ],
+     "loss": 0.1604
+    },
+    "olive_acc_drop": -0.52
+   },
+   "checkpoint": "meta_top20pct__best.pth"
+  }
+ }
+}
