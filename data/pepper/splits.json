@@ -1,0 +1,3734 @@
+{
+ "dataset": "PlantVillage (raw/color), spMohanty/PlantVillage-Dataset",
+ "crop": "pepper",
+ "class_ids": [
+  "healthy",
+  "bacterial_spot"
+ ],
+ "source_folders": [
+  "Pepper,_bell___healthy",
+  "Pepper,_bell___Bacterial_spot"
+ ],
+ "seed": 42,
+ "caps_per_class": {
+  "train": 300,
+  "val": 60,
+  "test": 100
+ },
+ "split_rule": "StratifiedGroupKFold(n_splits=20, shuffle=True): 3 folds test, 3 folds val, rest train; then at most caps_per_class images per class and split (seeded random sample)",
+ "group_rule": "same official PlantVillage leaf (config/plantvillage_leaf_map.json); otherwise same block of 24 consecutive photo numbers, and unmapped images within 4 numbers of an image in another split are excluded; plus md5 identical OR (phash<=2 AND dhash<=4)",
+ "stats": {
+  "images": 2475,
+  "kept": 2475,
+  "groups": 342,
+  "images_by_grouping": {
+   "leaf": 2473,
+   "seq": 1,
+   "file": 1
+  },
+  "duplicate_pairs": 0,
+  "excluded_conflicting": 0,
+  "excluded_boundary": 0,
+  "available_before_cap": {
+   "train": [
+    1036,
+    698
+   ],
+   "val": [
+    220,
+    151
+   ],
+   "test": [
+    222,
+    148
+   ]
+  }
+ },
+ "train": [
+  [
+   "Pepper,_bell___healthy/00100ffa-095e-4881-aebf-61fe5af7226e___JR_HL 7886.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0119205b-cfac-4322-be37-dcc401fcfa11___JR_HL 8527.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/016c8a9f-8eab-41b2-bb4b-0eb6ed0b2a7d___JR_HL 8591.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/01fbd010-0cc1-4c48-98bc-49e328bf9bbc___JR_HL 8584.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/03396fd1-be05-40a7-81b2-67000e77d479___JR_HL 8721.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/03c966a7-ac9e-4c8e-965a-6c0e7289a0e8___JR_HL 8509.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0414429e-4295-4216-b2ed-96b21cb35928___JR_HL 8250.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0760194c-efdd-4065-babb-a12f3b7881a6___JR_HL 7591.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/088fa58f-14a5-476b-b0d6-e2a2d8a1dd2a___JR_HL 7643.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0dd09705-5593-4d01-9a9b-c1d5857daf92___JR_HL 8212.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0e043e9a-7652-4e7a-aef1-0caa0c085f55___JR_HL 8479.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0e526c7b-72ee-4547-916b-5cba013097b6___JR_HL 7735.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0eb476b9-8b21-4b24-adef-7db813abbca3___JR_HL 7926.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1091d6d7-6767-4643-897e-3637df768172___JR_HL 8111.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/10b46a95-02c6-4a1c-98e5-904b3e3e7e0d___JR_HL 7679.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/10e47847-d257-47a1-afdc-074e22c758d7___JR_HL 5857.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1108e95a-921f-4657-9f12-3491ef06fd7e___JR_HL 8576.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1179e122-90ec-4849-aa86-3b8610bf7961___JR_HL 8581.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/11dfe9bb-1cf0-462d-991b-9066bdea7078___JR_HL 7763.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/123ac2dc-8b0f-434f-90fd-90877b005769___JR_HL 7718.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/126ffc98-0b54-4c66-a827-8bd4b7153259___JR_HL 7833.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/12e22bb7-46e1-4714-8139-83e3a9bfef07___JR_HL 7813.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/12e9c594-51a9-4be4-b607-1eef80c14dbf___JR_HL 7830.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/13e593a4-59cf-4271-be0e-e2761634015d___JR_HL 8414.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1518ab95-b80e-422f-bf88-d3b3a9fb7095___JR_HL 8009.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/159d7508-24db-416a-8eb1-22c1cb38edf3___JR_HL 8234.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/16898ed4-107c-40ba-8e1f-2818e06f8426___JR_HL 8702.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/18032475-0939-4759-9bbf-0633c6ba572a___JR_HL 7678.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/18570bd8-1b60-4773-b618-ef34fe3f602f___JR_HL 5915.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/18f48dd2-09d3-4feb-ae1e-f2b854444243___JR_HL 5966.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/19f9585d-868d-42e8-9d63-cae9fe345bd4___JR_HL 5839.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1b09df7a-eb13-4192-b211-900898ab21b4___JR_HL 8533.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1b2c7e1e-2f0a-4e74-9932-d26118020ffc___JR_HL 8590.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1ba85df7-f8db-4da9-afe5-25dd506ee87c___JR_HL 7881.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1bf8d046-2b1c-44bf-9a00-9f16e0971d2a___JR_HL 8281.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1c043016-2d55-444d-a379-4a2aafc41a32___JR_HL 7909.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1ce2eb3c-b8a7-4839-9728-a380909f9b89___JR_HL 8448.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1df9cbc2-e14f-4cf8-8ce0-fead77aad080___JR_HL 5855.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1f700218-0a6a-47ad-a7fa-ded709ab4d2a___JR_HL 5930.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1fdbead6-97f6-4712-8c5e-2a1285e1e777___JR_HL 8681.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/206df1c4-53c0-4678-9d2a-61f431aa7e73___JR_HL 8168.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/21d172cd-9cac-4bad-bdcb-4f72eb265f5a___JR_HL 8422.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2384d372-37c9-4979-9245-7ee4f25bce11___JR_HL 8141.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2492565a-7851-43ab-a1c2-41b3e0117b4a___JR_HL 7701.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2602f312-da1f-47eb-9c50-dcd4cba09d7d___JR_HL 7975.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/28cb1970-1ca2-452a-ace6-cd98f1aeb57c___JR_HL 8886.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/29a30b3d-e893-4459-988c-974bc7b5cf36___JR_HL 8772.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2a510a2e-0e15-4ee3-9a66-a7bc27710c91___JR_HL 7704.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2a5fb2e8-b104-438e-9b40-822c3e01d3fb___JR_HL 8247.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2b7b288c-141a-495f-9df0-3199a2815c9a___JR_HL 8731.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2ba359a8-68ff-4f4b-9c8d-10cab127b257___JR_HL 8294.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2bd72641-4eea-4cf4-99b4-37815f06f096___JR_HL 5984.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2c76bbee-0033-4186-bdc6-3f70092c4046___JR_HL 6000.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2d909414-0496-462b-b972-0ae16ee8f1e9___JR_HL 8061.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2e9037ac-b030-4837-bf2f-56b89c4b66bf___JR_HL 7603.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2fefe600-7bb1-4edd-86e7-0847c9e0e33c___JR_HL 8750.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/334c47a8-60bc-4021-a186-6f0d73624dd4___JR_HL 8354.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/344a9b3a-0748-4fb0-9622-83be2ebfccf1___JR_HL 8574.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3502c57a-2c09-45e7-9cb6-96dd57f301a1___JR_HL 7981.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/36601aca-8bb5-4a68-91a5-4d11641250e0___JR_HL 8419.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/36e6c861-dfbe-4452-bb94-be96ad479290___JR_HL 8086.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/38a78908-7a67-47ac-9f08-43cdd3f17fc8___JR_HL 6010.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3959822d-97f0-4fff-8272-43e8471aaf60___JR_HL 7832.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/39dc2c23-1b45-427f-8ad1-0ff66ae887b9___JR_HL 7559.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3a559a37-6880-497c-9b19-cc9c00657f6b___JR_HL 8048.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3a7cac14-10d7-4e76-b737-c2d77e0968f7___JR_HL 8486.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3acd00fb-4abe-4762-8a73-07c909a5883d___JR_HL 7736.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3ba0eff1-bb0f-4624-8693-1890087db1d3___JR_HL 8510.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3bcf009f-b16c-4b7e-83e0-d0859bb10dde___JR_HL 8408.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3bf92c1d-5e79-4c88-98b1-3fdfea7645a6___JR_HL 8162.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3c3ae39d-c397-4ad0-a95f-88d46cd15427___JR_HL 8210.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3d9886b0-d3cc-42d2-a41a-ec934b971bc9___JR_HL 8775.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3d9eb50c-3739-4e37-987b-c70a398741e5___JR_HL 8308.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3da82d3f-34cf-4e0f-9ed4-1a77526dddb4___JR_HL 8611.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3e2945ba-7e94-4faa-9877-5133350e8733___JR_HL 7640.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3f3b903c-cfeb-4574-8be7-1580296d7c2f___JR_HL 5865.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/401e43fb-f5f5-40b7-9fe8-d466ecb233c7___JR_HL 8137.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/40b05b00-37a9-42c7-b98f-39ec77a58003___JR_HL 7773.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/430b823b-4972-4577-b032-eb121d241777___JR_HL 5939.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/433b061f-73ad-430f-9ad8-f6fc4c7577af___JR_HL 7941.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/439acdce-2761-4e9b-8db5-9b204395b2fa___JR_HL 8136.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/447aa7fa-b251-4687-a25d-bf314eaf3f7e___JR_HL 8063.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/457abc75-46bc-41a9-8490-e9f6d19a48f3___JR_HL 8508.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/48704549-8dc8-45f4-ac1f-2cd3cdb2a6d9___JR_HL 8251.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/489667ae-bca0-4e52-819f-2e04be3ae8cd___JR_HL 8726.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/48cc23f2-d264-40f7-9267-7fc97a19aba2___JR_HL 8484.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/493523c6-c658-4c8f-bc8c-0ac673d396c7___JR_HL 7662.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/495a82d9-e4ad-41d8-8e66-00a60f44d15b___JR_HL 8276.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/496bcc16-a0f1-47cb-bf86-db0c959fc0d0___JR_HL 7614.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4a72152d-9d9e-446a-8757-3ad7b3178dde___JR_HL 8091.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4b7612c8-8f1c-4cdf-a4bb-2a9d266daa91___JR_HL 8852.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4ea8bfc8-c0fb-4206-9630-171c91cd7bb3___JR_HL 7838.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4fa781ca-8ec1-4446-82a6-c97751f91f71___JR_HL 8279.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/51e49986-3954-472f-8504-a95452b0fc88___JR_HL 7666.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/53d6ecba-6d4d-47a5-b5ce-78e2082b1785___JR_HL 7720.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/55051c53-aa0b-4984-85ca-e3c3fcf75e70___JR_HL 7661.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/558a9812-6f13-4355-a6df-35ef89444b8e___JR_HL 7817.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/55d17ef7-3f98-47a9-83dd-60c83a38902d___JR_HL 7928.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/572d35b1-881d-4d69-b902-58048b9f7b2a___JR_HL 8402.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/573a1adf-4134-43f4-919c-939c0bb9a8da___JR_HL 7847.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/58b523d7-c221-4409-902e-45b9ff7b28ac___JR_HL 8204.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/59d51855-3e02-4082-817a-b62184efadc3___JR_HL 8849.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5a204a79-b860-4364-a3c3-df8f67751eb8___JR_HL 8748.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5a91d465-2042-46de-8940-dfde77038e60___JR_HL 8793.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5b6539ac-0d6d-401b-a862-fd47305b3fa3___JR_HL 8229.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5da604ea-a5d3-48d3-a182-0f6fc7919e64___JR_HL 8106.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5e80e275-c382-422e-9fea-b27afe385d9e___JR_HL 8394.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5ea0d081-386e-4acf-9986-86112d1993ff___JR_HL 8373.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5f4577b0-b161-4839-8556-cdbd49303e30___JR_HL 5941.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5f8ceca0-9d35-48cf-847a-c5d39a198321___JR_HL 8297.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5ff24f92-0f5c-4702-b467-e4010a88ae54___JR_HL 7560.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/624219d0-919e-4fd2-9bc7-0550a4d7466a___JR_HL 5867.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/63109480-7b83-4d2f-89e2-96a3307137b2___JR_HL 5976.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/63f6ad32-28e1-459f-a8ab-100f52fc5a2c___JR_HL 7878.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/64198e06-2fa0-4b31-87bb-a78723959f8d___JR_HL 5989.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/64515548-7446-4e85-b562-ec1f01acab15___JR_HL 5967.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/647d9500-2864-4b98-bbd2-b4ac4b42abbf___JR_HL 7917.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6595020a-7ea0-44e9-93e0-105d994c6505___JR_HL 7852.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/674a896b-ff59-42df-8ffb-1f422c2084aa___JR_HL 8089.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6833d4e3-96e0-48d1-895a-077fd13da395___JR_HL 8635.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6866313e-f753-4153-a4a2-2a549a15aa81___JR_HL 8225.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/69ea4d8d-9281-4191-8848-28e47c717620___JR_HL 8236.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6d4e398b-a925-4397-9f38-39efef5a2916___JR_HL 8240.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6e418c92-e6e2-46c9-b1fb-96f3e87c2bb2___JR_HL 8616.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6e9949e7-6036-4db1-a3a7-e9b78097146f___JR_HL 5964.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6ff92031-6a52-47ba-91d0-3df19f11104c___JR_HL 7774.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7087d135-b565-492a-9fc3-431fe2f63850___JR_HL 8144.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/71e8540f-309c-4022-97c7-7ce276abb2ac___JR_HL 7877.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7267607f-acf4-40fb-b691-e46ade9b87c9___JR_HL 8758.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7277c061-6c40-4c75-8af3-32bd4a284dc5___JR_HL 8728.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7503d4d1-fa90-458d-8833-0550b8ce5f07___JR_HL 8694.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7541f271-f44a-4c7c-9602-b64149e9fa2a___JR_HL 7571.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/763f79d6-2b20-479c-9237-8b69c60482fe___JR_HL 5968.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/76d235a2-a493-41f8-b1a6-f0d610773c2b___JR_HL 7741.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7810b691-de4a-4b08-b59a-56fce143b578___JR_HL 5808.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/78b80c38-32da-4a77-bbde-8ff9e5bfd47d___JR_HL 8094.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/790190eb-abc0-4fbf-9a49-a3ae0c09cb09___JR_HL 7663.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7bb213e0-2c58-43dc-9fb2-7c90474887eb___JR_HL 8689.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7c95b0e8-b8df-4312-aca8-51d4731e7c1e___JR_HL 8899.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7cf9831d-709b-4283-9ac1-70e601d5d740___JR_HL 7742.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7f972870-1c00-4e0c-bc1e-53cd97acb2d5___JR_HL 7700.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/80028075-e32c-4a70-9473-f3b031f63ef8___JR_HL 7843.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8005d2e1-d9db-4671-9d00-4fc6e12704fe___JR_HL 8327.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8107009b-3754-4598-902a-5f895dd303cb___JR_HL 5932.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/82a4db4b-9693-4c90-8ca5-cd8e0bd98601___JR_HL 5918.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/82ff4b81-612a-4d2b-819e-a45353fa0379___JR_HL 7980.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8485a59c-2014-49e9-bed5-7581cb9fcd84___JR_HL 8319.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/85012959-e963-4a3d-b211-b875e27c6b30___JR_HL 8559.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/858475a8-dc6d-432d-862a-1a982f482c8e___JR_HL 5912.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/86aefde1-bd09-43c7-ac2e-b72f737213e3___JR_HL 8507.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/871be79b-b1f0-42a1-9833-2d8b45cc18d9___JR_HL 8356.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/89746044-25ed-4cea-8c29-82b26b20d8ae___JR_HL 5837.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8984c4c8-d358-405f-909d-f0d7351e44a7___JR_HL 8677.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8a5290cd-4306-4c63-bdd6-3249f7b4c38d___JR_HL 7834.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8a711858-3c85-4e73-a881-2fe3e503326e___JR_HL 8528.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8a7ffaaf-90b2-4b24-b381-73ddef49bf80___JR_HL 8639.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8ad15a2e-9a13-4a7d-ad6e-8c196d65e81c___JR_HL 8194.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8b18cc78-f251-4249-a787-52d80a008df2___JR_HL 8322.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8b84f872-8128-48a9-8e86-b166294a67f4___JR_HL 7760.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8d95c591-6d4a-4c70-a188-e52c354c7423___JR_HL 7990.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8e68dd51-f132-4aed-ad05-1ae0d743d984___JR_HL 8623.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8e6e9efb-4150-491b-a60e-bee4024d6791___JR_HL 5919.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8e850563-1fd4-4559-82de-f95dffd1f159___JR_HL 6004.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8e8ad705-85d5-407a-b439-1464cb166e34___JR_HL 7924.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8eedd5d7-c85b-4f55-b7f8-48cfbd80f2f6___JR_HL 7674.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8fb9b07b-4ffb-4b5b-b402-4a830a8f05e7___JR_HL 8449.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/90b246e8-9cf6-440f-a867-3c32a697f284___JR_HL 8041.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/924def88-3dbe-4450-9132-87ae43630f59___JR_HL 8324.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/939d6e91-0bd9-4b1a-a608-5b2bfbd94258___JR_HL 7600.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/95a9e556-6a4e-460b-9149-9d9d8de4ffa5___JR_HL 8015.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/95b8e371-2865-4596-855d-8ab2e50936e3___JR_HL 8039.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/96922028-c5d6-4053-9b0d-90b64a00e5aa___JR_HL 8057.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/96979966-db63-4757-9ed3-a9a37ecf5dbf___JR_HL 8278.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9776ae4f-68a4-4353-8ca3-4a073aef9ec0___JR_HL 7753.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/97cecbac-8471-4dca-b022-05819d2eed35___JR_HL 8885.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/99af85d7-aac5-46e9-b60e-ef4f6a8e0898___JR_HL 7697.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9a528ba1-d798-4eef-9d1f-5b09485879c6___JR_HL 8626.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9ae3484d-54c9-431d-ae40-59729ca60af8___JR_HL 8634.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9b2cfd07-d31c-4bc5-b055-dbb36090a4b1___JR_HL 8411.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9b92f829-7d58-4e53-99c6-b7f52eb51d59___JR_HL 8133.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9bb6069e-32bf-430b-8e01-ff446560665c___JR_HL 5872.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9d98fc3b-9583-41d2-84e5-80689499f1c8___JR_HL 7913.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9f2bc299-6d58-4350-9893-e944206e7aab___JR_HL 8329.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a01006eb-885d-4882-87f3-5fe273f4b3cd___JR_HL 8696.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a023e1ca-2ac6-4889-86d9-8cc018732c69___JR_HL 8658.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a1882552-deab-4eaa-8a1f-e175faeb552b___JR_HL 7722.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a2e1074b-5078-4b5f-b5fe-fabc7d4d91bc___JR_HL 8613.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a4323d53-447d-45df-9733-5bf958108d10___JR_HL 5974.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a4980e0e-157e-4ad9-9cd8-ad3f37e9b8ca___JR_HL 8197.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a4c22e06-9422-4ea8-8fe2-4cb1f00dd01d___JR_HL 7844.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a53a0c02-3353-40c3-98ee-e4e9d7432b19___JR_HL 8760.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a630dfe7-57e4-4053-9045-5168f8e0a4b3___JR_HL 8044.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a72c9475-9671-497d-8ab7-a4ec2e349590___JR_HL 7726.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a88c2d89-062f-45bb-9388-4cea9920132b___JR_HL 7939.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a92580d4-0c78-42d8-9808-a0d698b12c50___JR_HL 8698.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a953b824-54ed-49eb-8d83-d1e491fcc18f___JR_HL 5863.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/aa2fb7e9-0695-4868-9f85-bd0e912fee30___JR_HL 8762.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ac373890-5535-4a5f-98c4-cb96962e3717___JR_HL 8398.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ac4bb042-f8bc-42cc-91b4-76d4287bdc25___JR_HL 8700.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ac622215-8fc3-4ee8-82d5-f07620016c84___JR_HL 8424.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ade83a82-f521-48d3-acde-24d5ad677350___JR_HL 7764.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ae172a8d-9d33-453e-b219-a300516bc06e___JR_HL 8313.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ae63319c-d90a-4fbe-b11a-cbc8b2a1db23___JR_HL 8669.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/aef76e6b-3245-4653-887a-a64d76a93bb8___JR_HL 8042.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/af918bcc-6b43-40c6-b638-7294e3d64b52___JR_HL 8187.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/aff92175-c574-4e17-960a-47e7f9253a1d___JR_HL 8280.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b303761b-5357-4d82-9e78-1b26c2804196___JR_HL 7879.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b41827b5-6a07-4752-84fc-68a76316185f___JR_HL 8383.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b49270a7-3369-4dd5-ad39-898c3c7adf9e___JR_HL 7676.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b6220cf3-e18d-4303-a7ed-cf60570bed93___JR_HL 5814.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b81f901d-c870-43fd-b7c7-9b699d10d27e___JR_HL 8316.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b8ef1c18-2390-42d5-8b62-47ddca728b87___JR_HL 8753.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b94e7dd5-f127-4590-b32f-8c226dcb27b0___JR_HL 8040.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b9857b11-defc-472d-9775-95be585284f8___JR_HL 7707.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ba527e73-8be2-4c53-9e5b-cafeab987bba___JR_HL 8037.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ba684f19-7ec6-428f-88f9-f6818bd1a077___JR_HL 8659.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/bab5a3c5-f5e1-448f-b130-5bdaa6a91c79___JR_HL 8188.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/bc388512-fc59-4069-bae0-05faca671d1e___JR_HL 8362.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/bc657708-c1f4-4247-8343-b6976c39fc97___JR_HL 8526.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/bcc57d25-c93c-4fa1-8df7-bdb4ae717233___JR_HL 8259.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/bd2ca97a-465c-4f10-a561-8b0cbdb77db3___JR_HL 8897.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c0ecb719-fde8-4003-98bd-b82c6162a5b2___JR_HL 8893.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c1443eb8-9c20-46b7-8f19-cd9c78c76674___JR_HL 7745.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c17aac7c-7e5c-4d2c-8699-9d1185a33eeb___JR_HL 8047.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c242dc1e-a2ab-4b51-8a81-0e6e1c8df833___JR_HL 7629.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c2bb8562-98b3-4364-87c6-39c80e3d5219___JR_HL 8185.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c2ea8ee9-836a-4c76-8101-7708a35f2717___JR_HL 7733.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c40b6a46-5181-43ad-a27d-7e68fcd20f87___JR_HL 8553.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c488f861-d42c-4527-846d-1e352fbd72a3___JR_HL 5895.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c53ed58f-ec94-4b0d-b2e7-f9d76ffc2fd0___JR_HL 8630.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c5572d69-6c3d-4f35-92d8-7472f9fd8e1f___JR_HL 8900.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c6808045-0714-4089-a8b7-df76d9583c4e___JR_HL 5875.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c704bd05-38e7-488a-9d97-d0cfccf1a5f8___JR_HL 8331.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c7136dd2-a014-45e0-bdfc-1167769adadc___JR_HL 7731.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c850904d-59ff-4125-998d-4fdd8fa83d56___JR_HL 8193.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c90fc30f-f9c2-43ed-a912-54ae5bd06f77___JR_HL 8222.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ca1cc01b-2a40-4d7a-994c-307c8e82e745___JR_HL 8392.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/cbdca8a1-7822-472a-bc6f-a67a7a142dc0___JR_HL 8768.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/cc84d4e4-7e4e-499f-98b9-0987295b45cf___JR_HL 7572.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/cf7ac9f5-40ce-4d5f-940d-43c2ade2cabc___JR_HL 7612.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/cf940691-feea-41e4-95e6-9eb77af713d4___JR_HL 8439.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/cfdcaf03-185a-4d36-9bd6-3256171b7c75___JR_HL 7667.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d009f25f-266f-4369-b6d1-11e5fea7a08f___JR_HL 7816.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d2fed0c2-a307-4390-b7a8-47fabfcf3590___JR_HL 8296.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d37f4830-1504-4052-b4ec-501d170d3e83___JR_HL 8107.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d42c38ac-661e-4af1-8352-0a1fd5c56cd7___JR_HL 8019.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d59b12cf-2ef3-428a-b135-ce301f482f73___JR_HL 7681.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d66b5be2-52c2-41f5-bc30-c82b9f4a9bd5___JR_HL 8274.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d93007b0-adaa-43d4-80be-d796d59944e6___JR_HL 7683.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d93780fa-76b4-46ff-b182-36fe7181e2b3___JR_HL 8894.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/da6be4a5-51ff-4bea-894e-9c5d1d3f699d___JR_HL 8205.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/da84d53c-1306-4823-99b5-abfe3e184b7f___JR_HL 7691.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/dae7bb76-d1f1-4f3e-8a07-143990c11ea1___JR_HL 8555.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/db39cf0e-cfe0-49d1-a5ed-5d69faa26507___JR_HL 8756.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/dbe9b4f1-d676-42fc-abca-8cf6fe58eda7___JR_HL 8516.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/dcec6b1e-d2b9-4f53-b10d-9906ab9e2c47___JR_HL 8317.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/dd87648b-f981-45cc-828c-f4a4634630c9___JR_HL 8186.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/dddbe84f-16f2-42ba-ab89-1b3aad6b9658___JR_HL 7590.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ddf09dc7-034d-45c1-9a55-c8e09f87e5ed___JR_HL 8416.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/de55360c-0b01-4556-b98e-d412ce6f8e49___JR_HL 8264.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/df99e967-62ec-4d50-991f-c0dd948d0cf0___JR_HL 8586.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/dfd700a9-cef2-453e-8006-52fd08c0ca35___JR_HL 8770.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e1b69d9c-2827-497f-9ff5-fb0908720a7e___JR_HL 8505.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e2157d7b-cb1c-417a-8db6-679a20872be4___JR_HL 5960.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e2181b5a-c576-48d9-8e03-ab8a9c6ff952___JR_HL 7812.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e34510f2-0d40-4385-a73f-f32317d24b59___JR_HL 7874.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e3762d61-1481-4161-9577-bbbd69742711___JR_HL 8660.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e7afc78e-d40c-4fd5-af4d-fca29befde9c___JR_HL 8135.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/eb4aa284-8232-4910-882f-4536effe4e5f___JR_HL 7618.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ec363e4b-79c9-460a-a6a4-cac25a71d6ba___JR_HL 8478.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ecce81e3-9bcc-4bec-9adf-81e9f96cf953___JR_HL 8216.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ee4400a9-c4f6-432d-985a-ff8dc730467b___JR_HL 7620.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ee475461-4920-4243-bacd-7a2aa297c80e___JR_HL 7611.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/efb220da-f27d-4619-b2c0-d1242dde2933___JR_HL 6011.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f064af9b-a2db-499b-9731-a4078a10bf6a___JR_HL 8898.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f24f1078-123e-4c89-bba8-2e1f7cf264bb___JR_HL 8196.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f33fb36e-18f9-4b55-a03c-c896e5c23186___JR_HL 5962.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f34f9754-9f8f-4f0e-952a-1fedcb96a727___JR_HL 7594.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f3c34e2d-5b85-44fc-96b6-e23cbae88046___JR_HL 7682.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f42a7c9b-92e0-461b-b470-463a6f0b7aff___JR_HL 8747.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f457076f-aab1-496e-a4d8-9fefb1af279a___JR_HL 8754.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f460de9c-14ab-4bac-8cb6-b25c958ae78f___JR_HL 8596.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f61b245c-cfa1-4505-b91b-c318de0c42a7___JR_HL 8625.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f6202c30-deb0-498d-8e49-44b012204547___JR_HL 8127.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f8fa9424-843e-4639-9b06-c8da74a4d52b___JR_HL 8425.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f9ac8fd3-552c-4ae4-a71a-8fe295c3d118___JR_HL 8891.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f9c0c883-e492-417c-94ac-f57bd6db1b78___JR_HL 8480.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fa421fcb-ba24-4562-bf15-0ba854194d70___JR_HL 7641.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fa64670e-5a85-4817-b2ee-7b12bba99176___JR_HL 8545.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fae85a08-cbd5-4dae-9a03-474cd6ab7efe___JR_HL 7645.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fb02614c-dcbd-4e7d-9ec6-ab3c5bf267ad___JR_HL 7626.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fb4468f7-1a89-496a-8953-32edb1ff775a___JR_HL 8888.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fb974d64-1b7a-4d68-8ddb-1b8ed3011f25___JR_HL 5899.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fc9c2e07-7e01-459e-9725-9c2dd619c14f___JR_HL 8372.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fcc91cef-9892-4eb2-a3f0-36bdc4e11f59___JR_HL 7687.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fce5fec3-2fc8-4a74-bedf-cd2f55eb3195___JR_HL 7920.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fcfdcab4-7a88-4974-b7db-b7facb320b56___JR_HL 7974.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fe0d5adf-1935-45a9-b2ff-37b00d7421f8___JR_HL 7737.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fec718e1-5498-4c71-802a-d4689ebd69cc___JR_HL 8230.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ff276d07-04ef-4919-9762-a6548f8cf21c___JR_HL 7621.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/00f2e69a-1e56-412d-8a79-fdce794a17e4___JR_B.Spot 3132.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/018e494e-d2eb-468b-9d02-40219d9f4921___JR_B.Spot 9045.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/01dfb88b-cd5a-420c-b163-51f5fe07b74d___JR_B.Spot 9091.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0495b4d4-66a4-438c-862d-c483f08e4a95___JR_B.Spot 3288.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/04d46cfb-9cc8-4083-82af-ca2bb57c8182___NREC_B.Spot 1814.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/05c6ea65-cce4-43da-b57b-a45321b0e51b___NREC_B.Spot 9048.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0705b53e-4c54-4fce-9bc0-833db0619f3d___JR_B.Spot 9068.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0726c166-3471-41a8-8fe6-18600e89e802___NREC_B.Spot 1812.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/09ae534a-e931-4f83-8545-cf330dfebae9___NREC_B.Spot 9210.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0a9cfb27-280e-475a-bbb4-8eeaeff38b8c___NREC_B.Spot 9177.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0b47ce18-7cfe-45e8-b21e-b83cb6282455___JR_B.Spot 3162.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0e57b44f-bb06-43ec-8688-5a7985b461e7___JR_B.Spot 8970.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0f2b941b-cce2-46e1-a6e3-6924604e9926___NREC_B.Spot 9073.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0fdb66e8-b17d-42c2-bc6d-30dcfab8fcae___JR_B.Spot 9058.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0fe8a42b-b943-43d6-88c4-78abdcbfe02d___NREC_B.Spot 9236.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1044c742-39a0-4b1a-984f-3cb2bdeda94b___NREC_B.Spot 9219.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1181b18f-8d1d-4ba1-9fba-dfe397c585ac___NREC_B.Spot 1846.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1385e1e7-c7a5-4edb-8273-2f6a54c583fa___NREC_B.Spot 9128.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/13955856-c347-4039-ba30-09ea39d66534___NREC_B.Spot 9114.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/14a96020-2720-43c5-8638-e70b90ebd573___JR_B.Spot 9039.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/168a11c9-159b-468c-a6d9-07d0b61c42c9___JR_B.Spot 3193.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/17557939-f9e2-435a-a4e7-f4d3cff8aa8b___JR_B.Spot 3107.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/17737361-6967-452a-ac5d-efebaa1d8a35___NREC_B.Spot 9127.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/186f840e-086b-49fa-97a7-18628c6293f0___JR_B.Spot 3136.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/188f102a-6f64-4180-9d38-f98b61aaec60___JR_B.Spot 9014.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1ade72cf-f7e0-4282-92d9-614bf05289a0___NREC_B.Spot 1975.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1c0c1501-f362-49d0-9e99-e72006441c8c___JR_B.Spot 8869.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1d0e1dec-de79-4e26-b592-b174d7c95739___NREC_B.Spot 9186.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1e1ee82b-592b-4158-a48b-347084647492___NREC_B.Spot 9046.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1e6d8dc0-a694-47e0-af80-81ccabdfd591___JR_B.Spot 3308.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1f838b54-c372-4b51-b398-6988377b2218___JR_B.Spot 8977.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/221f63bc-0c34-446b-b58f-bd47917f6838___JR_B.Spot 9077.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2254cc78-9169-4f14-9ab9-d9d3949a5f69___JR_B.Spot 3295.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/261bcab9-0dc9-4146-bd6b-7305732922d0___JR_B.Spot 9055.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2679d7e8-de91-4864-8123-d5652069232e___JR_B.Spot 3375.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2700e5b5-295c-4378-b829-0e5989864380___NREC_B.Spot 9091.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/276e68d4-8a80-4260-a47d-da9eb588bb7b___JR_B.Spot 3319.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/284b0fae-ce3c-43e7-acc6-e9a22bd6eb6f___JR_B.Spot 9074.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/286c3d56-edde-4185-89f2-048ee0e7d6aa___JR_B.Spot 3287.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/28cb6224-3cd7-4336-aeaa-a864141d0d98___JR_B.Spot 8910.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/292d6666-67ca-4c4f-91e9-b7313fdd523c___NREC_B.Spot 9130.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2adcf097-e515-49f1-9716-c0d06d8b52b4___NREC_B.Spot 1933.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2b710a19-f4cd-4bcf-afbf-e48face96045___NREC_B.Spot 1931.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2c13c040-2ce6-47c5-899c-8146cd774f79___NREC_B.Spot 1976.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2c8e565d-14be-4cbe-8873-2aa25a86b98c___JR_B.Spot 8903.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2ca511f9-951d-4f34-89af-25fd1a609584___NREC_B.Spot 9138.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2cdea224-6f10-4a3d-a3f1-1debd1a42640___JR_B.Spot 8926.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2def1cb7-36cf-4aed-a8e5-ad7864721a44___JR_B.Spot 8915.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2fd2f664-70aa-40d6-b770-bb839944ce18___JR_B.Spot 3261.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/30559581-e3ea-4ac4-8e8b-ff8bbc44b014___JR_B.Spot 8832.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/315668fd-452d-43c1-8a63-e3b4d3d634a7___JR_B.Spot 3097.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/33952a4a-ef41-4eff-9a2a-35bbea1b6686___JR_B.Spot 3200.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/34a38a87-b06b-4a69-b0d0-9dade7f3c2ea___NREC_B.Spot 1978.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/34b6c910-b4aa-416b-a89d-98f63be5055c___NREC_B.Spot 9201.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/357afd4d-f9d0-433b-8082-d9318a7f674a___NREC_B.Spot 9134.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/35a552c8-feba-4b4a-9aee-3833e8b1daea___NREC_B.Spot 9200.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/376e68b6-818c-4ed5-97d2-ec9b0ac55bff___NREC_B.Spot 9102.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/378ed86f-f435-44e8-93b3-3e05aa569492___JR_B.Spot 8864.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/389480c3-0209-45e3-b3ee-2447b22de68f___JR_B.Spot 9016.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3a041cb2-cd43-4fcf-8f84-f559d40f1bd8___JR_B.Spot 9101.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3a56f122-0d06-45c2-bc2b-0636d42a7545___JR_B.Spot 9088.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3b03d630-d2a3-4c76-9c95-0783b50895d8___NREC_B.Spot 9168.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3b3fcf17-b337-4548-b27f-f2b501c035c0___NREC_B.Spot 1942.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3b58322b-64c3-4354-8612-93a6f50a096e___JR_B.Spot 3291.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3b9a94fb-856a-4576-94e3-6c16bf01118f___JR_B.Spot 8956.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3bf80a4f-7a2b-4cdf-a93f-dfa12ddb4128___NREC_B.Spot 9233.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3c237d3f-7242-4009-a08a-b4eb7cd662fc___NREC_B.Spot 1969.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3cc682be-f9eb-4464-a385-7265d8871b03___NREC_B.Spot 1865.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3d0ebe4c-591f-490f-b389-cd8f424acbba___JR_B.Spot 9041.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3dcf00d5-a9c0-4920-8767-2355f3f85bc4___NREC_B.Spot 9218.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3ddc56a6-7b13-43ae-841a-c6f6818d001b___JR_B.Spot 3190.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3df25df9-50f7-4430-8853-0ab2d3ca2579___JR_B.Spot 9083.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3e71a4e5-32e9-404e-815c-95208f7a79fd___JR_B.Spot 3258.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3ecf6ae1-56d9-47c0-bedb-af7954dbc3c6___JR_B.Spot 8953.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3f436076-8f23-46e8-a730-08bffac34ea4___JR_B.Spot 3379.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3f4bec2b-fc05-4b3a-89aa-36960c25ecd1___JR_B.Spot 3207.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3ff12256-cb79-4a74-8c2f-2df51b31d646___NREC_B.Spot 9242.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/41b84d9f-07b5-49a9-b928-b9be65ea5e3d___JR_B.Spot 3153.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/41fed9b9-d409-4b56-a9d6-3e98f31a4e3a___JR_B.Spot 3275.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/42ec2c4f-8cb7-47b2-ba27-0950b0b18395___NREC_B.Spot 9143.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4307f7a4-e666-40ee-a2b5-ff9c4e3e70e1___JR_B.Spot 3109.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4420dd15-6c5f-4631-b21e-7db8fa5bd405___JR_B.Spot 3290.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4434e395-4f3d-435d-9101-ece6be005fd6___JR_B.Spot 8928.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/44dd61ff-4a53-4657-8340-4bd56d8d5dae___JR_B.Spot 8911.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/45de9eff-47b2-4e93-941a-11eeedbefc4f___NREC_B.Spot 1945.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4617631e-a75a-4cd0-a1f5-c06ed41a182a___JR_B.Spot 3281.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/462d2266-b71d-4bd0-b1da-8bf71439f5cd___JR_B.Spot 3192.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/48a7cf31-19e0-45ba-89c1-7887afa0bdd4___JR_B.Spot 9095.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4995d36f-321f-4f9e-82c8-9a0c78d1f266___NREC_B.Spot 9076.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/49df8e8e-ecbb-4a62-b417-16f662d67b09___JR_B.Spot 9042.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4a18013a-dcd1-4974-b841-89c49b198a11___NREC_B.Spot 1984.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4a1ba341-501b-4f74-879b-61a9e29a8f9a___NREC_B.Spot 9211.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4c664b0a-9ee7-48c2-aaf4-d54e34f5edd3___JR_B.Spot 9060.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4d035250-f831-438b-a583-d192cbb26a55___JR_B.Spot 3163.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4d42924a-13e0-4e26-b131-2125e154c542___NREC_B.Spot 9220.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4fc91e77-fdbc-4041-a510-b267ebbc4bb9___NREC_B.Spot 9055.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/505ac655-cca9-479c-8a2f-35a01b9030cf___JR_B.Spot 8836.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/51227dc9-baed-4d63-92ec-70f3361b480b___NREC_B.Spot 9161.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/514076ce-e366-4b68-a736-9346cd9a5f61___NREC_B.Spot 9190.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/55724053-6819-47ec-b9e1-84c5be15929e___JR_B.Spot 3205.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5579d5a5-ca6a-4a13-ae08-4f791fdc2e2a___NREC_B.Spot 1826.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5640520e-087c-41ae-b462-c30d8aa51aab___JR_B.Spot 8914.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/56d81c17-6145-4887-af27-ea9c6dd64b33___NREC_B.Spot 9068.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/598fe617-af0b-49c0-ad10-f616bd4e0783___NREC_B.Spot 1847.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5a41f26f-19c9-43bc-8032-553300c7f7ff___JR_B.Spot 3125.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5bd8d538-c13c-4da8-9f70-6c9a936dee3f___JR_B.Spot 3164.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5c421e64-d609-4e2d-9b4f-aa836b4f9864___NREC_B.Spot 1962.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5d464619-91ea-4a7e-b992-622b478c92b9___JR_B.Spot 3346.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5e39aa56-cbda-4c20-9964-6a03c700cebd___NREC_B.Spot 1856.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5f1731b8-21ee-43d8-a019-8591428f4e3e___JR_B.Spot 9003.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5f4f7469-3f1c-4f29-a5f7-68f2e57ce261___JR_B.Spot 9030.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/61ff52bd-c262-4198-8067-76d89a0468a9___NREC_B.Spot 9176.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/62ff339a-6883-4d8f-b7e3-913c1b950c38___JR_B.Spot 3347.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/642a8e92-aaea-4f20-8b59-29b541cb2611___NREC_B.Spot 9183.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/648a0b23-8a55-4530-a0a0-b04882298d24___NREC_B.Spot 1839.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6499df20-fea2-4b02-bd62-a88c813dd3db___NREC_B.Spot 1841.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/64ed4b17-84ad-4088-b079-c02eceef5e7e___NREC_B.Spot 1958.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/64f4dcf0-30b4-41b2-b5e6-6e6798c3202d___JR_B.Spot 8834.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/656dbf3a-3aee-46a5-80b9-a86953fc82c5___JR_B.Spot 8879.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/65c3a8f9-9631-4b86-9ae3-28116c869247___JR_B.Spot 9005.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/66078e98-f5db-446d-8d34-f6268d8703e0___JR_B.Spot 3285.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/66dc5b26-4643-4c8b-a95b-d273ead3672b___JR_B.Spot 3191.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/67fb9590-9c1b-47f0-b5e2-f7377136bcba___NREC_B.Spot 1845.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/69e109a9-8cfb-427e-8e3c-f327edb59164___JR_B.Spot 9081.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6b1b260e-fab5-4a73-936c-5592119c13fe___NREC_B.Spot 1952.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6b70a53a-c5b9-47bc-8cb6-5b848a01af0b___NREC_B.Spot 1929.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6c859178-38ef-450e-8e93-c357957f5608___NREC_B.Spot 9061.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6ceb56c6-36aa-4196-b60f-6fb8306b3cb4___NREC_B.Spot 9162.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6d15afc9-3066-4ce4-811c-97da31711bf3___NREC_B.Spot 9157.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6fc860ea-46cd-4b40-8d53-27c1ebf95935___NREC_B.Spot 1836.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7081e6ab-4d18-4b97-9cf5-86c6adaa4715___JR_B.Spot 3189.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/70985466-254f-479b-86f2-9792be0864ed___JR_B.Spot 9044.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/70e1f0fd-f177-4d0b-9926-af33436e501a___JR_B.Spot 9023.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/718cf35c-8f3b-4d29-9c49-0aac5a8b6660___NREC_B.Spot 9098.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/71910a98-a735-4f6d-bd6b-117845ed0ad6___JR_B.Spot 3282.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/73ef1d83-6ac0-4955-938a-fca94432814b___JR_B.Spot 3148.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/77025edb-ef4e-4a72-a8d8-f4c12d43d91c___NREC_B.Spot 9083.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/77ec0101-977d-4873-a25c-1f2f2ff831af___JR_B.Spot 9090.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7882ce4f-9820-4e9f-978f-ccd7d1c75e16___NREC_B.Spot 1968.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/796c804e-6764-4497-8ded-dc7ac3f0112c___JR_B.Spot 9007.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7a968e7a-1789-4e52-ab25-1a356b3a1e25___JR_B.Spot 8828.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7b174b14-e48d-4448-a62a-cce6a6ae96f3___NREC_B.Spot 9187.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7b3f4992-f771-4b6e-b25f-7ec4c5823c88___JR_B.Spot 8951.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7b3f55a2-eeeb-4a88-98dd-f065ea4a777f___JR_B.Spot 3212.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7b499cbf-4eb9-4ce8-8aaf-ad09313ec315___NREC_B.Spot 1817.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7beb562a-e1b0-40a2-8b44-fd892051da87___JR_B.Spot 8989.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7cca52ca-c5bb-4670-aa24-c956c828db39___JR_B.Spot 8982.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7cff0c53-dc4b-4d5f-ade4-0fb2177c3ccb___NREC_B.Spot 9079.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7d2eeb0b-77d8-4de5-8739-adca95edd4a2___JR_B.Spot 8946.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7f9fc159-4db8-4e64-93eb-47e1f323d981___JR_B.Spot 8872.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/820a7257-dc1d-46af-ba5a-b006c35fc1b1___JR_B.Spot 3116.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/821fa2f8-b221-472d-a789-f0c42923f52a___JR_B.Spot 9046.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/836b4b9e-85d5-47bc-ad93-9ab31b07be3d___JR_B.Spot 3361.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/84c56927-7b27-4cc8-88d1-d4cd544cabe4___NREC_B.Spot 9185.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/858e8261-f962-4ce6-825c-d498e24e957c___JR_B.Spot 3273.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8860c32a-65de-4346-9ccb-c9d78588805b___JR_B.Spot 3194.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8c9e49b1-c4ee-402e-b31b-a7b33e887d0c___JR_B.Spot 3313.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8d8df238-9cd0-42b2-bd0f-46ada2ad1798___JR_B.Spot 8927.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8e0378a5-e4c7-406a-bc7d-b3844a7b8811___JR_B.Spot 8868.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8efc7a6c-216f-4c32-99a1-43335c3385a8___JR_B.Spot 3213.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/91d5631f-83d9-467b-b5f3-48e408594225___NREC_B.Spot 9129.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/937f93b6-2ecd-4129-9995-e0473d498335___NREC_B.Spot 9045.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/94c2cf91-17c3-4ee1-b8f2-b20103e1c14f___NREC_B.Spot 9094.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/95acdbc4-f47e-445b-9dca-f194911f9cb3___JR_B.Spot 3283.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/969f1458-b7a9-4880-9759-05b0005c978e___JR_B.Spot 8978.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/96f532cf-0f68-421f-824e-4bc6e1dc6925___JR_B.Spot 3168.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/975b25df-a4d7-4aca-b1b9-312487544eaa___JR_B.Spot 8830.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/98558acc-09f4-4d2f-bdff-5e8e915ea606___NREC_B.Spot 9141.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/99459f72-cff7-48d1-bc22-f50f61a4abd6___NREC_B.Spot 9067.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/99a07bbb-44a9-48b2-ae4e-306e4282802c___NREC_B.Spot 9064.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9abd1ec5-33f5-418d-8527-c894dd7739d7___JR_B.Spot 9064.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9c23ddea-18e9-4b79-b890-77c6077d8966___JR_B.Spot 3195.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9dbff8df-4ad1-46ec-96d7-4f35a27e2d5d___JR_B.Spot 8987.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9df5753b-f4d3-440f-a8a2-3140875436c2___JR_B.Spot 3171.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9e49a6d8-11fa-4d46-9f2d-9580da511696___NREC_B.Spot 1930.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a020fc8f-13d9-47d9-9a06-cf5dcf87c2c3___JR_B.Spot 8896.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a1e5160a-2a84-4b52-b765-4fbc507682a8___JR_B.Spot 3266.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a1e9e014-6dba-4e27-9990-bff1cb95c5d5___JR_B.Spot 9026.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a2237a92-dce1-469e-ba88-657d40f55319___NREC_B.Spot 9122.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a27ea599-79a4-4eea-80c8-f83734e2b68d___NREC_B.Spot 1963.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a3407dfc-9a97-4dd4-b484-527da44a161c___JR_B.Spot 9029.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a3d85f88-fcbd-42d9-9cf1-509e92b37929___NREC_B.Spot 9158.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a3fad4a2-1e15-4bfd-9293-56f57540b44f___JR_B.Spot 9018.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a40f6c5e-3e3b-43e8-95da-10b90705262f___NREC_B.Spot 9124.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a57dafc2-4c11-4cd6-8e21-a01d17394753___NREC_B.Spot 9103.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a58df0b5-76f7-4f63-957c-660ec21414b4___NREC_B.Spot 1943.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a663a181-328d-4991-b427-614f3bdf14b8___JR_B.Spot 9063.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a664ab66-84d0-4bcf-b771-46db16372dda___NREC_B.Spot 1970.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a6dc1321-f6f9-48ae-be94-5ce894d15e89___NREC_B.Spot 9058.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a6f6100d-4655-4b8c-82e0-d9c827d4350b___JR_B.Spot 3377.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a73080aa-8609-4ca2-86ff-28440774f4b8___JR_B.Spot 8861.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a877ca65-3824-4d1a-a438-a32be1beb7ad___NREC_B.Spot 1967.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a9465bdb-c2fe-4b3a-8617-84ca453cd782___NREC_B.Spot 9110.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a9770664-3c9c-46ed-808d-5aa7a87a5c1b___NREC_B.Spot 9065.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/abc52078-90cf-426a-8ed8-602a35243d3e___NREC_B.Spot 9221.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ac6e6cad-2932-4af0-ad68-fdf044eecc8c___NREC_B.Spot 1796.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/aca08460-3229-47d9-9ce6-7b2bb9f1ce7f___JR_B.Spot 8901.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/adbfa5e7-23a5-4df0-9cae-1e54115619cb___NREC_B.Spot 1786.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ae40949c-47ac-49ce-9a5d-00e15fa79d66___NREC_B.Spot 1785.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/aec9d65a-57ec-4b2d-b22e-f80ca8cffbaf___NREC_B.Spot 9059.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/afc76c77-fd2d-4b7f-b1ad-14ba4d5fe297___NREC_B.Spot 9113.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b21d5a06-eab3-47a9-86d1-70295f8f8848___NREC_B.Spot 1940.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b27e9697-adcc-41bb-becb-7bc34bbf3cee___JR_B.Spot 3264.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b2df85c5-719c-4a97-aad5-51b3636edb91___NREC_B.Spot 9150.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b3085525-974e-4d75-99a4-7d18e06e13f6___JR_B.Spot 3317.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b34f18ca-799f-42bb-abbb-f1e19aa6521f___NREC_B.Spot 1944.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b3f86927-5a59-4e12-a6c5-06e82d45388d___NREC_B.Spot 9234.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b565ed4a-0fd4-4776-a998-363132307e11___NREC_B.Spot 1926.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b6843d4e-85a6-4e1f-97a9-e892720406fe___JR_B.Spot 8974.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b69df6fa-dc49-41e4-9efa-ee313efeb190___JR_B.Spot 3297.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b6d35d21-4812-4e32-ab9a-b6ddda8cbb79___JR_B.Spot 8972.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b6f44b41-cb67-47be-9cf5-958c517ff465___JR_B.Spot 9100.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b7ec200a-5db5-479e-99d0-c40009123835___JR_B.Spot 3128.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b810580c-a559-4c50-8378-0ec894de8a36___NREC_B.Spot 1838.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b9e58d0f-1b01-43b0-8c50-154b12f5a5f1___JR_B.Spot 8983.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bac5f227-64b0-4064-9716-611dd35c2897___JR_B.Spot 3103.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bb696cc0-eef2-40e1-a0c0-9df002d0d413___NREC_B.Spot 9243.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bc76d04a-056a-4fa4-a3de-2d848101631a___JR_B.Spot 9089.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bcbca73b-22a6-40e4-ba78-8bfe313665ff___JR_B.Spot 8894.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bd2fcca9-6e34-44db-ade7-a0b595c97dcf___NREC_B.Spot 9126.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bd57ab5b-41e2-4e27-8f11-de47b3b9bffb___NREC_B.Spot 9097.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c0d5ef8e-25fa-4001-85f4-c8b73c9737dd___NREC_B.Spot 9181.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c21c9506-e89f-4ff4-b9f1-7a666de39f50___NREC_B.Spot 9078.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c4791388-b93b-4cad-9ee8-e243c2847f0c___JR_B.Spot 9024.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c4ce3fe2-def6-4098-96a5-0781ed4332e6___NREC_B.Spot 9165.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c5ae280d-bbc4-4ef5-8c09-38a241b8c00d___NREC_B.Spot 9199.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c5e7ba98-d953-45ab-a4b7-edd047e70c58___JR_B.Spot 3121.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c6d30da5-b07b-4d8c-a5cd-92aff95c08ff___JR_B.Spot 8992.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c6fce723-0700-4184-9444-b570dd4263f5___NREC_B.Spot 1837.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c784712e-b6ae-4d22-8c18-5c5a2d2d2f0e___JR_B.Spot 9098.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c7960681-a0d4-428c-a9c7-a12a6d7ea973___JR_B.Spot 8924.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c8e7747f-2f09-4cd3-851d-3d5c852c55a6___NREC_B.Spot 1823.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c91abd9b-94e4-401a-893d-a93956048f54___JR_B.Spot 3124.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c93e971c-7419-410e-8ea3-7094610d11e0___NREC_B.Spot 9081.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c9c9c8b5-11a8-4553-9a37-c78f218dba2b___JR_B.Spot 8984.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c9cc28e5-a5c4-46b9-bd18-c7ffaadfdac0___NREC_B.Spot 9077.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/c9e13908-bce6-4ad7-831f-a4a408cabf72___JR_B.Spot 3198.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ca2cf355-2e1f-4353-b541-7079b06a5893___JR_B.Spot 3117.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ca536e69-ebc0-4a82-8bca-c074f9399885___JR_B.Spot 8986.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cbb8c960-5659-4bf1-b75e-f5b2e65b7c0b___NREC_B.Spot 9074.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cc54a954-8b9a-4b28-b3f9-d3a9c91486c7___NREC_B.Spot 1883.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cd7b99bc-2c7f-48ac-b799-bc04f5c78277___NREC_B.Spot 1863.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cdc03013-24a2-4b69-8cbe-f1acfb0272a8___JR_B.Spot 3345.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ceaabee8-4555-498b-a7ba-b5f96c4cfdcc___JR_B.Spot 3160.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cef63924-0e7e-4df3-9b8c-bdc80f3215f2___JR_B.Spot 3376.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cf32bc40-2a83-423b-b891-17dc4a37bd86___NREC_B.Spot 1899.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cfab201f-027a-4225-a066-cd7c784e7f02___JR_B.Spot 8947.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cfe02ced-6be9-4119-933f-75f95b88a940___JR_B.Spot 8838.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d01b3a25-c172-42b5-a269-43b46e40b2fd___NREC_B.Spot 9144.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d2e908d9-71d4-451a-b77d-6152c4a91957___JR_B.Spot 3175.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d31615a2-7518-4b93-8695-c2d00dc9a9fb___NREC_B.Spot 9149.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d3522fcb-a325-48b2-8b37-881a56e190e4___NREC_B.Spot 9047.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d4f5ce4f-56e2-4e4c-b696-e760f02fe2a5___NREC_B.Spot 1928.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d598dca9-3560-44d7-ac84-7dc1eeb72655___NREC_B.Spot 9121.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d613de53-a4c4-49af-a909-29c4354c5ff2___NREC_B.Spot 9224.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d6b7a95f-019c-4cf6-b7da-d8bdc18a6c76___JR_B.Spot 9028.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d6ec81e9-4a00-4b62-9e45-0d4fde6a5c68___NREC_B.Spot 1850.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d7ab068b-694f-4a0e-8e72-ad065d9e7022___NREC_B.Spot 1834.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d8e201e5-870e-4985-b2d7-f0dc80ab96b0___JR_B.Spot 8892.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d9bc75ea-cbc2-4677-b8f8-8b7181c8292c___JR_B.Spot 8923.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/da3fdd83-69de-4688-8386-71e01138f324___JR_B.Spot 8994.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/da56da68-37e7-4003-8ebe-de5e545945f6___NREC_B.Spot 9197.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/da80eee6-ceb1-4d53-b783-3e865087ed26___JR_B.Spot 3314.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/dbc3b845-7e0f-4097-85b9-0593b3a222b8___NREC_B.Spot 1981.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/dd84d6d6-9bd9-4abe-b838-076c4af45b37___JR_B.Spot 8882.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e1c5cd9c-d181-42b8-95cc-e45538f21d12___NREC_B.Spot 1864.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e2baac0d-0b5c-4e1d-90d9-70a8d6a6855b___JR_B.Spot 9015.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e4e7e5a2-5aa1-4378-833d-9142358c7c9b___JR_B.Spot 9092.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e5b0a108-d1ec-42ce-9953-e57cb218bb00___JR_B.Spot 3268.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e6a69573-7581-4904-91f1-461aa3ad8038___JR_B.Spot 3349.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e7ec8fef-daec-4f8f-93b1-67d40ec68cae___JR_B.Spot 8850.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e8e03ae2-a11f-4af1-879b-66d71af9ba13___NREC_B.Spot 1857.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e8fc71b3-6ab8-4ca7-93c8-89fdc03ec004___JR_B.Spot 8990.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e91037f2-392c-45de-a2eb-2abd31ca3089___JR_B.Spot 3267.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e96d2d14-4400-4c28-894e-be7c071743f4___NREC_B.Spot 9175.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ea460c0a-532e-492b-93fa-5b9b936c7506___NREC_B.Spot 1810.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/eabaa1bb-a866-4670-887e-3d9897c31fae___JR_B.Spot 3274.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/eaef6117-c055-401a-8851-cec16787b5d8___JR_B.Spot 3278.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ebe12503-1abc-4e09-9eee-3180b67c29f4___JR_B.Spot 8849.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ecb3abf1-f826-4c7a-9ee6-e4f112a6cb9f___JR_B.Spot 3154.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ecd00ad4-7c95-4254-8bc4-5d90e67fc550___NREC_B.Spot 1951.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/eeb59903-65af-4d9f-9ab9-ec6725aa3a39___JR_B.Spot 3359.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ef82ea58-8cfe-4e8f-a935-2b4e143618b1___JR_B.Spot 9079.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f04c0c6c-ac82-4ac1-abbb-336630ea6363___JR_B.Spot 3129.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f0f2b399-c9fe-462a-961c-2cfc9e5318b9___NREC_B.Spot 9101.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f176a365-b5f0-4b3f-a4bc-d4d2c705b29e___JR_B.Spot 3263.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f231ad19-e0c1-4ddc-9b8c-5415d2be9acd___NREC_B.Spot 9099.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f2c48f6c-f92e-4543-816c-0621648003fe___JR_B.Spot 9010.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f3fb294f-21d3-44b3-bfab-256fed2fc2c8___NREC_B.Spot 9156.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f3fe3173-1b59-404a-b986-133e847f2090___NREC_B.Spot 9054.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f783ea33-6107-454e-8818-b94e3f1a744e___JR_B.Spot 3113.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f8711910-13f0-4357-ac06-575454408386___JR_B.Spot 9012.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f92689ca-b5db-4a0a-b865-a69ba215922f___JR_B.Spot 9040.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fa1c19f6-4e9e-4452-ad0d-99f65d5c9909___NREC_B.Spot 1960.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fa6dc54a-e15d-4efa-99a3-2ff41ca98a2d___JR_B.Spot 9009.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fa803f29-9142-437d-9592-a205349ac589___JR_B.Spot 3123.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fc45e7eb-9b7f-43ae-a769-2b9ab7f85eee___JR_B.Spot 3106.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fc54170e-b2e9-4ff9-be85-e7ae3317f18e___JR_B.Spot 3187.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fe079adb-1a16-4c71-822d-bbb25a21314f___JR_B.Spot 3276.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ff81e22a-09bf-49bd-b45a-c75606cd113b___NREC_B.Spot 1811.JPG",
+   1
+  ]
+ ],
+ "val": [
+  [
+   "Pepper,_bell___healthy/01468dda-44f3-4de8-8aed-948bcc29b719___JR_HL 8704.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/075e9bdc-4921-440b-948d-83f30151317c___JR_HL 7958.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/105552cf-6862-4781-a953-3d11dc7306f5___JR_HL 7949.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/105c1a83-1454-4b75-a174-4fa8443ff97f___JR_HL 8844.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1d6e01ff-affd-4867-895d-fb82b6b0dce3___JR_HL 7952.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/201b2034-913f-42ba-9603-07f5a9319941___JR_HL 7904.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/21cc03be-6e7d-4f5b-bdf5-8f3d8af01f74___JR_HL 7956.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/279a5c86-76d2-4c9d-9293-9ce666ced419___JR_HL 7893.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2accd1d7-e6b4-4114-9f8b-11130d583320___JR_HL 8841.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2d7a6a97-2425-4644-8821-2788ac9d0d18___JR_HL 8157.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2fb934df-b92d-4ede-8700-72a4c5a40f04___JR_HL 8839.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3564ffeb-efdb-41c5-b0c0-bc4ff12fbbbc___JR_HL 5924.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/389063cb-adf2-412a-b9d3-94ff948d7353___JR_HL 5880.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4265d731-d90c-42e8-961d-5784472b4e95___JR_HL 7794.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/433c68d1-9786-48a5-94a2-7dcfea91c5b6___JR_HL 8159.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4a32a3e1-2c33-4f60-9813-e29ecfd3c546___JR_HL 8650.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4ab14ef2-ad45-4df6-87ce-1ffd11ad5543___JR_HL 7899.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4b305da8-ccc7-4c6c-938c-cef12420aaab___JR_HL 5954.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4d420109-050f-4d2a-a0c6-8f2bec2fe381___JR_HL 5951.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4e6e9475-7cdb-443b-aacf-3e10d937e1a3___JR_HL 8290.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/53b9167d-744d-460e-b3fe-268a84b3427b___JR_HL 8655.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5f6fca00-3b9a-4f8d-bc53-36ada4085c0a___JR_HL 5832.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6363ccfb-72d7-4b33-8188-f58cb15cf6cc___JR_HL 7890.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6bc90016-1508-43ff-8b1e-c2013f236337___JR_HL 8645.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7b8ed1cd-a4ed-4808-9c0b-f788103099f0___JR_HL 8494.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/800754f1-f625-4a1e-9302-a7db5b5869a8___JR_HL 7895.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/86ab8e24-ef8e-41a9-b21a-052380f87f61___JR_HL 5830.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/88b832b8-5c4c-4c27-912b-7ea91db50fb0___JR_HL 8158.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8d872449-2a19-4a79-b31c-fa08b2688558___JR_HL 7945.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8de02bb2-f5ca-478b-b6c6-b488c329da35___JR_HL 7942.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8e57033c-b244-409e-8249-f555690fe7de___JR_HL 7954.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/964b9fb3-8919-4a08-967d-ae652d1d4bd7___JR_HL 8285.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9a477ad1-c362-4a16-baa0-5282e592f12a___JR_HL 7791.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9aa2ced4-eedc-4e3e-97a2-d093a89530b3___JR_HL 5885.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9aad5b87-6f4a-4b71-a9af-2952f94f08e7___JR_HL 5953.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9c83cc15-710a-49f9-8f8a-4afac475d5ac___JR_HL 8843.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a38c002b-d0ed-4d5b-9b00-828665e3bebf___JR_HL 8705.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a3b07765-0a85-4d9e-937d-c5464c30d0d8___JR_HL 8535.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a75f1c24-d102-4283-8033-dade69c87c04___JR_HL 5834.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/acd50866-d2cf-4a7c-990c-2fd1f49e9cae___JR_HL 7953.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b12059e3-404f-441a-9875-4af81aa3bd63___JR_HL 8570.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b57eb9c4-59e7-4fc7-88e4-c9827304d118___JR_HL 8802.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b8ea8f49-ab54-4282-81f4-7d1497b4f818___JR_HL 5949.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ba3e009a-3eee-4a31-878e-e9a6c61494a9___JR_HL 8288.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/bdd0091e-a52a-4a80-8676-526c4fe75433___JR_HL 8718.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/bdf3fb0c-ec4d-4f98-9149-a1a6cc876060___JR_HL 5945.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/be317686-2513-40b7-932f-e03795b0fbbd___JR_HL 5952.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c0da16ab-82d4-4572-98a0-4bf4057fd6e4___JR_HL 8716.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c0f3838f-cfcd-45f7-8ba4-e7dab5519c62___JR_HL 8709.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c4bebe6c-9806-4def-8b3b-e6290dd6f14c___JR_HL 8499.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c7734cb9-7080-41b1-b003-3c39149dd55f___JR_HL 8573.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/cc230c78-9e6a-467e-a5e4-19c64e82488a___JR_HL 8717.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d301e47d-fdfe-4143-b046-10a7e7c21c09___JR_HL 8537.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d73e8a23-5eac-4278-92f1-275bb49bec57___JR_HL 8286.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d7840b85-45be-4dc2-8135-d3aea938dcf5___JR_HL 5942.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/da09c517-24f0-4351-94e5-d2b775b96f0f___JR_HL 7781.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/dc16830f-b977-49cc-808b-9b1432a047a2___JR_HL 5925.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e0d0a755-6ed0-4cf1-b35d-87547f87a17a___JR_HL 8565.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fc752432-5525-4b28-987c-d8455d5d6f16___JR_HL 7888.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fcb4bcad-7185-4e6d-b24c-b46b4dde3e52___JR_HL 7783.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0022d6b7-d47c-4ee2-ae9a-392a53f48647___JR_B.Spot 8964.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/01940b6d-7dea-4889-a7b8-a35f4e9bba34___NREC_B.Spot 9120.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/080b107a-192f-40ce-8942-d8ccca8dfc52___NREC_B.Spot 1872.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0c4e75b2-e4aa-437e-815c-636271d66bec___JR_B.Spot 3244.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/176a9f0a-b815-4e4d-88d4-0960610f723b___NREC_B.Spot 1820.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/177e323a-7c1d-41f2-a6b3-8ea30795054f___JR_B.Spot 8941.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/208c40d0-cdd9-4988-a03a-22755febfafb___JR_B.Spot 8908.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/22d71c45-e246-4210-bf3a-a0ce5eeacfb5___JR_B.Spot 8888.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2414f9df-91fd-4aed-b772-bd6b5311eb0b___JR_B.Spot 3141.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2d5def2a-c79d-444e-88be-a5961c9107d0___JR_B.Spot 3249.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/32bc632f-7dfc-4a3a-b25a-f71fba5b02b1___JR_B.Spot 8967.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/33763f26-1135-458f-8b2b-34897b8bb647___JR_B.Spot 3323.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/36223df9-bc20-4672-8938-6f1f60fb4a0e___NREC_B.Spot 1873.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/384a0470-30f4-4f8a-bbc2-f2e2102b82dc___JR_B.Spot 3388.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3d6a3d51-8a9f-42ff-b4bf-299778c3e0a8___JR_B.Spot 3184.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/41da62b7-c3af-4604-aaa5-c457356e04bd___JR_B.Spot 9034.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/43aa27d3-3a37-4245-8b20-984512abfc6c___JR_B.Spot 3386.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/43fb5703-5a76-47cf-b027-42a9bd601401___JR_B.Spot 9033.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4eac0e27-27a7-49ad-80d7-6475aa904154___NREC_B.Spot 1896.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4f49f8c2-d091-40d0-b85c-db10099b3caa___NREC_B.Spot 9171.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4f539b76-13f8-43ab-a630-0cc6b1461bc9___JR_B.Spot 3381.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/557f35cb-b34b-4dc5-959b-efad147d5e88___JR_B.Spot 3382.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5bdf4dcc-7f67-4dc6-92a3-671c6dd4c61f___JR_B.Spot 8942.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/61764b09-9bb9-44b3-af94-d3408045b7c3___NREC_B.Spot 1891.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/637cbc00-46b3-4c63-aa26-1b496dc1c080___JR_B.Spot 3137.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/64367d1d-8954-432d-94bf-9ee75a812a85___NREC_B.Spot 1890.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/67b4af5b-0ca1-4e11-a7c1-179b4defa8fc___JR_B.Spot 8965.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/692729b9-8d2b-49a7-ac16-ce892964d91b___JR_B.Spot 3140.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6cfc68b9-20d0-4a6c-ac75-16404a37a070___JR_B.Spot 3178.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/79264de2-10b4-4b3d-a3fe-42916a666bcb___NREC_B.Spot 9239.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8465e92e-0f86-4792-be92-5f5642e8b61b___NREC_B.Spot 1898.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8631f961-c7d1-4ce8-b777-44aa9fbdb24a___JR_B.Spot 3180.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/86ef217d-b405-48b5-9cb0-cfaf47f61b15___NREC_B.Spot 9088.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/884c2da1-3b43-46aa-85bb-0f72ed25c266___JR_B.Spot 8906.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/94b1fbe4-4a9d-4237-a6ca-41a6db87d654___JR_B.Spot 3242.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/968ac529-2487-4400-b495-423d49d69831___NREC_B.Spot 9238.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9b962d06-896a-4b66-8688-89e5024f8f84___JR_B.Spot 8878.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a96f3eaa-2532-4595-b8b4-8f6d7a6a4e47___JR_B.Spot 3182.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ad91f8c2-0505-4b62-8395-370d3ae23c68___NREC_B.Spot 9071.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ad921dec-e88f-41d8-9455-0880c69063fc___NREC_B.Spot 9216.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b3f41636-2131-4a92-a65a-50ac160e9456___NREC_B.Spot 9213.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b76271aa-ca0b-44ac-a6f9-379ef70ef443___JR_B.Spot 3389.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b766708d-5d33-4034-afc8-fbf9ffece733___JR_B.Spot 9037.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ba9e7d81-876f-4c05-9578-ddd45d8b3526___JR_B.Spot 3330.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bf437495-ab1b-459e-8173-6619a07ee8c6___JR_B.Spot 3139.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ccbb9ddc-2afa-4dc9-995a-1ed4167747a1___JR_B.Spot 3328.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d2a4d03b-3234-4ce5-9fcb-3d6e5fddae51___NREC_B.Spot 1894.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d4fc75c5-ff75-4429-8a41-917c2265cfbc___NREC_B.Spot 1871.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d8f12aac-c54d-40e0-9ec3-ea6f0220314a___JR_B.Spot 3248.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/db2c9432-9f29-4867-a07f-b6e78aa946a4___JR_B.Spot 3138.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e05d9bf6-8d96-4fb5-8ea4-b9bab9e9bb8f___JR_B.Spot 3142.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e0b8d24b-c115-49d8-8e87-67f35681d181___JR_B.Spot 8877.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e28b1832-148d-45e5-9934-fc2e73d9db1e___NREC_B.Spot 9214.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e40b2cd1-ef48-4cf7-b69a-8aedf75065fd___NREC_B.Spot 9050.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e4de6759-866e-4e6d-bd39-c3d5ccb76300___JR_B.Spot 3251.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e616baf2-95a6-41e6-8357-5d35c9aac031___JR_B.Spot 3245.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ea9d49e5-e3ee-4429-8592-4ce9a910376f___NREC_B.Spot 1821.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f76704b2-2ff0-4ef9-9f82-78ee5a5ad12c___NREC_B.Spot 1897.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fd733c73-855b-49df-87cd-628bcd5e87a7___NREC_B.Spot 9240.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ffa3b1df-49c6-4fd2-9ec5-1ca5eb175797___JR_B.Spot 3254.JPG",
+   1
+  ]
+ ],
+ "test": [
+  [
+   "Pepper,_bell___healthy/03138bf7-1441-4df8-88a2-7e71b84f6bf0___JR_HL 5823.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/03e8ce3f-9bb5-481c-945b-1fa7d5da09e3___JR_HL 7583.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0605e8af-6f30-4a88-b8b1-277904ecef7a___JR_HL 8822.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/07aae897-44cd-4a0c-9471-1bd6234135b0___JR_HL 8745.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0ade14b6-8937-43ea-93eb-98343af6bae7___JR_HL 8026.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0d4f19fe-9e85-4689-9c99-0b01a58db9f4___JR_HL 8032.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/0e2afa6e-568c-4694-babd-dc15057b53b3___JR_HL 8475.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/10724f1f-17fb-4443-9878-26e31d97e2d9___JR_HL 7585.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/14765754-33b2-427b-8583-05d8604384e1___JR_HL 5891.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/193e6efe-152b-41ed-b77f-4b9268342162___JR_HL 8341.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1a482d0c-d3a9-4e79-b412-f2288dc5067f___JR_HL 5852.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1a93f310-cd75-4af6-96d3-690180b4542a___JR_HL 5850.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1d9f7d60-de05-420d-b620-63d0d1670b76___JR_HL 8837.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/1e9de601-8ffb-42cd-b7ab-79b35f87acfc___JR_HL 8732.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2260546d-20e8-4602-b7cf-a42f21492ae3___JR_HL 7805.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/22eaa182-bd24-47f0-a2f8-e7bcfff9163a___JR_HL 5907.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/25586e4c-0cba-4db9-8bab-4a6353f097e9___JR_HL 8335.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2761c538-7810-4721-9130-226b18c05a3f___JR_HL 7962.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/2f305bea-28f3-4f9d-8338-b2370ccd8da8___JR_HL 7806.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/30d8ce3b-74d6-4dea-a70b-7fd4896d36ce___JR_HL 8350.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/31dce414-c0de-4355-b10e-953ac45623f0___JR_HL 8034.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/338ebacf-1cf2-48e7-a69a-708b37f4210b___JR_HL 8821.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/37829073-ac95-4e17-a0d2-56bfb8358ebf___JR_HL 7819.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/37a48c05-400a-487c-a64d-d90da02d0ef8___JR_HL 7961.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3ba519c0-340f-4cef-bbea-fcb67645868e___JR_HL 7828.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/3e2a611a-ecf1-4bf2-ba73-5a0a2b4151a0___JR_HL 8458.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/42f083e2-272d-4f83-ad9a-573ee90e50ec___Screen Shot 2015-05-06 at 4.01.13 PM.png",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/44d816b4-561d-4b73-be20-be408093c5fa___JR_HL 8077.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/46c8faee-096a-47c5-94d1-b23c0a68fb56___JR_HL 7587.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/46ee2cd9-3312-43de-928e-6b9de2f01e82___JR_HL 7658.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/48914149-316b-45ec-a6cf-853fa1215244___JR_HL 8025.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/4a5268b4-1614-4ea5-b973-72126fbfd7f2___JR_HL 8102.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/539a80a0-ec5a-4cb7-9f97-fb2f4bf18795___JR_HL 8344.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/53f174d6-faad-427c-9d22-ca04786f3a9a___JR_HL 8352.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/572c5e37-475a-4df7-8576-f46cdab104c4___JR_HL 5910.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5af94784-1208-4c66-b95d-5743128bde63___JR_HL 7711.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5f11a48a-467f-4639-adcb-f7189c669a5f___JR_HL 8348.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/5ff1097d-5e9e-40bc-8987-ccf15d465d77___JR_HL 8081.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6189bc8c-6309-4692-8fa2-efe95f3c27d1___JR_HL 7802.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/62252889-3c0e-46ce-b196-b505e78dc810___JR_HL 7584.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/65cb29a7-d70b-4e0d-a6c6-812a28232243___JR_HL 8879.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/66df6879-50e4-4aba-8088-7f038a9b7ad1___JR_HL 8831.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/68400266-7c53-4634-9c25-df95c062e201___JR_HL 7716.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/69338d8a-c618-41d4-b4ac-217feb224d71___JR_HL 8878.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6e10aa60-1874-41a2-99c6-72359d113d77___JR_HL 8740.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6f566315-ae34-49ad-b00a-be421af17746___JR_HL 8746.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/6f8e8792-687d-48b3-8ca7-40a8edf94e67___JR_HL 8024.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7298eb6a-8db7-40dc-9256-aca7772c02af___JR_HL 8739.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/735e7dff-5438-4c3f-be1a-129882228f64___JR_HL 8336.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/73f7dbd3-1754-42a6-9a75-aec173402a21___JR_HL 7578.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/767e7fa6-726c-4621-aa4a-6024824a1528___JR_HL 8519.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7aea3352-7adf-4aa2-af64-3bf1f971ae35___JR_HL 8883.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/7cb1f036-bf36-4271-a765-86e575664f3c___JR_HL 8075.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/81b24c43-b33a-4271-bd32-9457982b02ee___JR_HL 7965.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/885b1f2e-0a3e-4fe1-88b0-7e20b229bf00___JR_HL 5828.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8a74cfbd-1444-4cbe-be09-2554ee4b7032___JR_HL 8074.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/8fc0b784-cf68-4d0c-8634-1d51e9102c18___JR_HL 8823.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/903ae120-a280-4a1d-bd29-eded8a5cc901___JR_HL 7963.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/921b966f-3d23-4036-bfbb-cba500aeca08___JR_HL 8523.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/92688273-9135-48c4-82b1-f4e0a32fafe1___JR_HL 5848.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/92885a8f-715f-44f9-a124-f90b4f456b01___JR_HL 7588.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/978258d9-3b2f-4368-80aa-3288d2e40b7f___JR_HL 7632.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/97aa4cc0-0824-4b75-b365-dc2d63116c55___JR_HL 5825.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/99d7c3a2-731b-4569-b46b-eec506c2e1e9___JR_HL 7820.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/9fc5d7ed-9906-479b-992f-13cf045a2e49___JR_HL 8001.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a04d1272-dcb1-4c5a-8dcd-cd93b4e73d96___JR_HL 8030.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/a5b9156c-ffac-49f0-8b45-2539f6bbca7d___JR_HL 8836.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ab275c68-52f9-4e4d-93de-5df1b7864b8d___JR_HL 8461.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ae016efb-ee4a-457c-8e91-788ddbbdaee4___JR_HL 7715.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b0c38dd5-62ae-4579-8323-49d1969d7d15___JR_HL 7960.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b3025d7b-862b-4ec3-9724-982a12e305e5___JR_HL 7804.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b3f830ee-a2b4-4e58-8f76-4c11c315c31e___JR_HL 5911.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b555e97b-a736-41c1-ab8f-43cadf71ae81___JR_HL 8000.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/b61a5e27-1da3-4c61-9951-691fdceb9e81___JR_HL 8744.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/bfb98507-e9bb-4df4-895c-0a58fbcb7ed8___JR_HL 8391.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c02e2bda-f235-4538-b630-7af68169c8be___JR_HL 8388.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c2313033-b139-487e-92c2-86b8c8f91d8e___JR_HL 8902.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c2f8abd1-8015-488a-82b9-de19d8f9abc0___JR_HL 8031.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c45e7f1e-c3cf-4615-ae58-2c7c9e69b37b___JR_HL 7970.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c60a1541-bc20-4ab7-9e14-d2ca5e01e14d___JR_HL 8832.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/c86292c5-5f49-498d-9339-5f8d5d0b7492___JR_HL 7821.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/cf507d7d-0635-4123-8988-fcd92ed17d76___JR_HL 7968.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d270bd0e-c248-4bbd-8aa8-fd4a13351772___JR_HL 8346.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d3fb043a-54e7-400f-83ca-3109f38a5212___JR_HL 7581.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d72e75e1-39d2-47bc-ba9c-e341bd5d7390___JR_HL 7660.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/d91c3b56-5777-46cb-bda2-1fca87e5cd82___JR_HL 8339.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/dc34f73a-daa6-4edb-a8e6-7db5ef8bf907___JR_HL 7967.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/df53547e-28ef-4619-8b01-aa2d50e6c8b3___JR_HL 8733.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e0bc5745-37b1-4207-855f-3cfadd2316d4___JR_HL 8457.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e446272d-9fe1-4efc-b9c4-326acd6f3162___JR_HL 8460.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e64cc93e-5968-4cec-9ded-9dd9c0ae4ae1___JR_HL 8518.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/e6a3e0cb-e1d4-4440-9440-f0b4f489ecc4___JR_HL 8742.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/eaff2763-f80a-495c-b4b8-15ad0fdbe3bb___JR_HL 8100.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ed3e2340-08a3-48bd-beee-3ef52f3aadfc___JR_HL 8829.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/ee9a0425-e0ff-4ecc-809f-da248151c841___JR_HL 8880.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f0e93256-3b10-43c9-880e-e041de89502c___JR_HL 5846.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f2b739b9-a463-4ee1-96bf-b5cfe6acb66d___JR_HL 5844.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/f4accacc-f839-4bc4-b365-4a021c00c944___JR_HL 8833.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fc896bf4-d52b-494e-ae5f-ab18d00f2cd7___JR_HL 8343.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___healthy/fd5e2303-c2d1-464e-ac93-8e1c357906bb___JR_HL 8342.JPG",
+   0
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/055a84c4-8286-4b44-816a-66b82d3bd4bc___NREC_B.Spot 9105.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/06d752a4-d4a5-439e-b374-231a2cc64032___NREC_B.Spot 1868.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/0efa6329-22f4-4bf0-a67a-17b0d5e4d2f2___NREC_B.Spot 9145.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/11092e1c-9fdc-4405-85b9-a8d7548f12bb___JR_B.Spot 9051.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1219f26f-a23a-4c2a-99f0-407fc785c74a___JR_B.Spot 3332.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/131dd897-98e3-45f0-9b4a-48471c4cbf4c___JR_B.Spot 8845.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/14fa67ae-6059-40e9-9eca-2c5000c1d9cd___NREC_B.Spot 9225.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/162a3375-31e6-48f4-9b78-ab35054fb86c___JR_B.Spot 3397.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1732db7e-9901-46df-b20e-3ca49ff1dbad___NREC_B.Spot 1791.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/197fdd19-46d1-46f7-8e79-aa9545f76ff0___JR_B.Spot 9000.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1a1af0c4-9e4a-4158-b982-f81d487a3b68___NREC_B.Spot 9148.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1d46d97c-17ae-41e2-9ac3-6a984804760e___JR_B.Spot 8825.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/1d89d58f-09d2-42ee-a9dc-11e51d0a1635___JR_B.Spot 8826.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/21556c18-1833-43a9-86b2-8e7130b4dbce___JR_B.Spot 3230.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/27388bbc-c768-427c-94d4-c195af364507___JR_B.Spot 8935.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2bb75692-d488-406d-bce0-c7eab42557c5___NREC_B.Spot 1922.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2becae93-578d-44c6-8e74-056e59d15c8e___JR_B.Spot 3396.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2e400707-ea59-4355-889a-32d5e56c1e1c___NREC_B.Spot 1936.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/2edf5fe8-706b-4ce7-8b59-dc6bfa4b6b42___JR_B.Spot 8823.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/301b41f3-647f-4bd2-9adb-ef98c8b8c238___JR_B.Spot 3399.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/313c8e04-9195-4b11-9f63-72ce704f78f3___NREC_B.Spot 9245.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3610f357-8b9f-4f98-8e7f-c4297daf3b20___NREC_B.Spot 1971.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/37e9bf3a-85da-4114-8e69-185498b9a9af___JR_B.Spot 3337.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3d5f977b-126e-4c4b-b6c2-5d81a69cf2d0___JR_B.Spot 3220.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3da16030-36bd-4866-826f-70945a9f8b60___JR_B.Spot 8934.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3f365db3-6af8-4113-97f1-1c8771cab676___NREC_B.Spot 1789.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/3fdbfdf3-ae31-49eb-8012-04cb4d3fc051___NREC_B.Spot 1973.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/424602ec-36eb-425c-8bd9-73be3e544cf2___NREC_B.Spot 9251.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/45820fd3-e954-4baf-85cb-23175212dc0d___JR_B.Spot 8844.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4b70a1bf-7bee-41d1-b4ff-415307d6d1ca___NREC_B.Spot 1808.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4bfd707f-94f4-442d-9dfc-8a96b51653d4___JR_B.Spot 3334.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4c2444b0-9bf1-4672-a118-dbde778fdab0___JR_B.Spot 8937.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4c6a8199-896f-4cbf-8db4-3baa021a9e1c___NREC_B.Spot 9247.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4d9ffd2f-2740-42f0-9679-c00961ec8f71___NREC_B.Spot 9226.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/4e380ba7-b5dc-46e3-850e-b52a775378d0___NREC_B.Spot 9107.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/532c9cb3-3018-4217-b59c-c16b8473423d___JR_B.Spot 3339.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/538ad66b-39cb-4972-8ad7-8ebf1964f782___JR_B.Spot 9001.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5528b2f7-3c8f-4c20-8fdc-5fa996e9a637___JR_B.Spot 3236.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/57d9d6f1-8f81-4b5b-8985-c82b136a6c4c___JR_B.Spot 8846.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/5c532630-a204-4e10-8fb4-5a0d09f9a1eb___JR_B.Spot 3214.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6103f8b9-13cd-4a76-a501-33ebe9d24427___JR_B.Spot 8936.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6218fa91-d526-4705-aab4-026c328197a3___NREC_B.Spot 9252.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/63c47e0e-b12a-4e10-953a-0dfed899991e___NREC_B.Spot 1918.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/691dd132-7f59-4494-873c-a9dc69331c60___JR_B.Spot 3390.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/691e5cbb-f7af-48fd-a5f6-2afce9e7c247___NREC_B.Spot 1867.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6cb54c8d-be3e-48d1-a6ac-08eeb93d6201___JR_B.Spot 3401.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/6e1e07ba-212d-4494-b8bf-73d12d720c20___JR_B.Spot 3392.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/75a64b98-63dd-4ef1-907f-09bdeb3a89dc___JR_B.Spot 3228.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/77a0bad6-8570-43a4-b521-306b2cb0739a___JR_B.Spot 8960.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/77d6d18a-0f6c-4417-80c6-42c0c9e7a83d___NREC_B.Spot 9147.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7a0a678b-9bd3-4f13-a650-31566fdb30da___JR_B.Spot 8961.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7b986a8d-5bc9-4cad-a225-f25bfd7ef289___JR_B.Spot 3233.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/7c481317-04e6-472c-a83b-39acb18631a3___JR_B.Spot 8999.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8295d0d3-a2b8-4f32-ac02-7e0ee8f75406___NREC_B.Spot 1790.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/84d20d35-2bd6-4bab-aa96-d4dcc402dcf0___NREC_B.Spot 9228.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/88a00319-c477-422b-bc43-91d03382f8c7___JR_B.Spot 3402.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8b50f2db-cbf2-4758-bea6-a011f0cc1497___JR_B.Spot 3235.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/8dcd08c0-6175-4f13-848e-d9ba46c08f70___NREC_B.Spot 9249.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9029703b-db1b-4227-bd29-ab05cc53b7ba___NREC_B.Spot 1802.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/94f00ecd-184d-40ee-a7e9-d6feb19402cb___JR_B.Spot 8957.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/952824e6-01bc-4b00-b893-18546066d084___NREC_B.Spot 9246.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/97b1492e-13ef-44f3-aa9d-de01444499db___JR_B.Spot 3219.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/97fa8b63-1a92-4760-802c-2acfecc67e65___JR_B.Spot 8827.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9b6eb8ee-3365-49e7-aa5c-b988cc726923___NREC_B.Spot 1792.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/9ca76941-11cf-4c52-a63f-6f2b8bc0e5a6___JR_B.Spot 8842.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a24c601d-1eb2-4a9b-ac22-30503b964349___NREC_B.Spot 1915.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/a3f51b14-cfbc-4e34-bca0-2ff18996184d___JR_B.Spot 8841.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/afce5bf3-7e62-42f1-8d66-3d9b3e5e0dc1___NREC_B.Spot 9108.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b1739803-02e8-4974-b230-37923c2010cc___NREC_B.Spot 1921.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b34482ab-b18b-4d93-b3f6-9143a7e5c9b0___JR_B.Spot 3394.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/b8eff1e7-9059-4c11-b931-fc1bc4ee0ae1___NREC_B.Spot 1972.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bc2a7448-1dbb-4bb0-8d26-d012530c7daf___JR_B.Spot 3231.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bc5d56b1-e0e0-4271-90a7-4d4bf2ed0fd8___JR_B.Spot 8939.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/bf2efbdf-6d68-4b65-92db-845019052c1e___NREC_B.Spot 1938.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cb6eba3e-5837-470a-b6cd-75721d7a5865___NREC_B.Spot 1806.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cb718917-b719-4cb5-af66-394129c4320b___JR_B.Spot 3405.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/cc9a53f1-2279-4427-88e5-559c3975a7c4___NREC_B.Spot 1833.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ce9e38ed-d605-4894-b3be-cfe0f9f43910___JR_B.Spot 8958.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d0776882-b233-48b9-a7dc-a426ffc7cd0e___JR_B.Spot 3227.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d4639ccf-ba9b-42ee-a7ab-03e4272c4f9b___JR_B.Spot 3403.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d74d7c16-ab04-49fa-9feb-8677ec37810c___JR_B.Spot 9053.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d7b5cac3-8927-4de2-a1e5-cc44ccb15a32___NREC_B.Spot 1866.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/d8f2cdbc-8c31-40e9-af5e-a2a2176da4fb___NREC_B.Spot 1949.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e348be18-797b-48ab-856a-3e58bde6c874___JR_B.Spot 3229.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e3f81cee-198e-42d8-b970-b950c09af898___JR_B.Spot 8997.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e5d90520-de2e-4c6b-b73d-ca7f90c69772___NREC_B.Spot 1916.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e71b39c4-8007-46c0-a925-adaf30e71fd1___JR_B.Spot 9054.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e91bd240-ee50-4ec3-aeff-a8e760a94fbe___NREC_B.Spot 1809.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/e973e4ca-1670-4fa7-9206-49046080d897___NREC_B.Spot 1831.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ee7addf1-7941-463f-899e-3c38cafea9df___JR_B.Spot 9002.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/eecaf451-abc4-4079-b612-f6a15d95ca6e___JR_B.Spot 3398.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/ef606668-5aae-4600-a788-1834b6bc3f49___NREC_B.Spot 1804.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f3cc0f80-ee73-47d4-b084-fd811ebe0206___NREC_B.Spot 1917.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f65e0539-ea15-4998-91bf-e74870b22caf___JR_B.Spot 9052.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f69531dd-6acc-4af1-afb1-b6970e153b6a___NREC_B.Spot 9248.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f7210adf-ebd1-44d7-9104-40244572d722___NREC_B.Spot 1807.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/f815ab23-815d-4e3a-8ebf-47d9084645cc___NREC_B.Spot 1869.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fc5d975d-8b5c-4e29-8490-34164c69cd3e___NREC_B.Spot 1832.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fde20c63-cca2-4edb-9e6c-77b3a7f95cbd___JR_B.Spot 3400.JPG",
+   1
+  ],
+  [
+   "Pepper,_bell___Bacterial_spot/fe0f9f93-fb79-45fa-a195-6b85141ad2aa___NREC_B.Spot 9227.JPG",
+   1
+  ]
+ ],
+ "excluded": []
+}
