@@ -1,0 +1,19 @@
+{
+  "title": "Bonjour. Voici LeafScan, une application qui diagnostique les maladies des feuilles à partir d'une simple photo.",
+  "how": "Le principe : l'agriculteur choisit sa culture et photographie une feuille. Un seul modèle, EfficientNet-B0, avec une tête par culture, renvoie le diagnostic, une carte Grad-CAM et des conseils.",
+  "demo": "Voici l'application, sur un téléphone. Elle est en français, et reconnaît cinq cultures.",
+  "step1": "Première étape : on choisit la culture. Ici, l'olivier.",
+  "step2": "Ensuite, on photographie une feuille.",
+  "step3": "Et on lance l'analyse.",
+  "result1": "Résultat : l'œil de paon, une maladie fongique de l'olivier, détecté avec cent pour cent de confiance.",
+  "advice": "L'application propose ensuite des conseils concrets : traitement, action immédiate et prévention. Ces conseils sont indicatifs, et doivent être validés par un agronome.",
+  "gradcam": "La carte Grad-CAM montre où le modèle a regardé : il s'appuie bien sur les taches de la feuille, et non sur le fond.",
+  "probs": "Toutes les probabilités sont affichées. Sous soixante pour cent de confiance, l'application conseille de reprendre la photo.",
+  "apple": "Changeons de culture : le pommier. Le même modèle utilise simplement une autre tête de classification.",
+  "result2": "Diagnostic : rouille du pommier, avec des conseils adaptés.",
+  "gradcam2": "Là encore, le modèle se concentre sur les pustules orangées de la rouille.",
+  "healthy": "Et avec une feuille saine ? Retour à l'olivier.",
+  "result3": "Feuille saine : aucun traitement nécessaire. Pas de fausse alerte.",
+  "res": "Côté recherche : sans protection, apprendre la tomate fait chuter l'olivier à quatre-vingts pour cent. Grâce à la métaplasticité, qui protège les poids importants, notre modèle garde chaque culture à moins de deux points, et obtient la meilleure moyenne : quatre-vingt-quinze pour cent.",
+  "end": "LeafScan : cinq cultures, un seul modèle, au service des agriculteurs. Merci de votre attention."
+}
