@@ -79,8 +79,16 @@ py -3.12 -m venv .venv
 - Application : `python web/server.py`, puis ouvrir http://localhost:5001 (sur le téléphone : l'adresse réseau
   affichée au démarrage). L'application charge le modèle `models/multicrop/meta_top5pct__final.pth`.
 
-Deux modèles sont inclus :
-- `models/multicrop/meta_top5pct__final.pth` (16 Mo) : le modèle 5 cultures utilisé par l'application ;
-- `models/best_efficientnet_b0.pth` (16 Mo) : le modèle olivier de l'étape 1, point de départ des étapes 2 et 3.
+Les poids entraînés sont inclus (`models/`), pour vérifier chaque comparaison :
 
-Les autres poids entraînés (`models/*.pth`) ne sont pas versionnés et sont disponibles sur demande.
+| Étape | Fichier | Modèle |
+|---|---|---|
+| 1 | `best_custom.pth` | CNN conçu de zéro (84,3 %) |
+| 1 | `best_efficientnet_b0.pth` | EfficientNet-B0 olivier (94,6 %), point de départ des étapes 2 et 3 |
+| 2 | `continual/naive__best.pth` | Fine-tuning simple |
+| 2 | `continual/meta_top1pct__best.pth` | Métaplasticité (top 1 %) |
+| 2 | `continual/ewc_x1__best.pth` | EWC |
+| 2 | `continual/separate__best.pth` | Modèle pommier séparé |
+| 3 | `multicrop/naive__final.pth` | Fine-tuning simple |
+| 3 | `multicrop/meta_top5pct__final.pth` | **Métaplasticité (top 5 %) : le modèle de l'application** |
+| 3 | `multicrop/frozen__final.pth` | Tronc figé |
