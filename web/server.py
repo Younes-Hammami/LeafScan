@@ -120,7 +120,7 @@ def index():
 
 @app.get("/<path:name>")
 def static_files(name):
-    if name in {"style.css", "script.js", "dashboard.html"}:
+    if name in {"style.css", "script.js"}:
         return send_from_directory(WEB_DIR, name)
     return jsonify({"error": "introuvable"}), 404
 

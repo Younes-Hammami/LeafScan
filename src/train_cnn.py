@@ -13,7 +13,7 @@ L'early stopping sur la val loss n'agit qu'en phase 2.
 
 Sorties :
   models/best_<model>.pth            checkpoint (meilleure val loss)
-  results/results_<model>.json       à charger dans web/dashboard.html
+  results/results_<model>.json       métriques (accuracy, F1, matrice de confusion)
   results/training_curves_<model>.png, results/confusion_matrix_<model>.png
 """
 
@@ -276,7 +276,7 @@ def main():
     plot_curves(history, RESULTS_DIR / f"training_curves_{args.model}.png")
     plot_confusion(cm, [c["label_fr"] for c in classes], RESULTS_DIR / f"confusion_matrix_{args.model}.png")
 
-    # ---------- results.json (format attendu par web/dashboard.html) ----------
+    # ---------- results.json ----------
     results = {
         "model": args.model,
         "categories": ids,
