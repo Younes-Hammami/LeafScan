@@ -79,4 +79,5 @@ py -3.12 -m venv .venv
 - Application : `python web/server.py`, puis ouvrir http://localhost:5001 (sur le téléphone : l'adresse réseau
   affichée au démarrage). L'application charge le modèle `models/multicrop/meta_top5pct__final.pth`.
 
-Les poids entraînés (`models/*.pth`, 16 à 34 Mo chacun) ne sont pas versionnés ; ils sont disponibles sur demande.
+Le modèle de l'application (`models/multicrop/meta_top5pct__final.pth`, 16 Mo) est inclus ; les autres poids
+entraînés (`models/*.pth`) ne sont pas versionnés et sont disponibles sur demande.
